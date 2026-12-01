@@ -1,0 +1,1330 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Language {
+  id                   String                @id @db.VarChar(10)
+  name                 String                @db.VarChar(500)
+  userTranslations     UserTranslation[]
+  productTranslations  ProductTranslation[]
+  categoryTranslations CategoryTranslation[]
+  brandTranslations    BrandTranslation[]
+  blogTranslations     BlogTranslation[]
+  preferredByUsers     User[]                @relation("PreferredLanguage")
+
+  createdById Int?
+  createdBy   User? @relation("LanguageCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("LanguageUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("LanguageDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+}
+
+model User {
+  id          Int       @id @default(autoincrement())
+  email       String    @unique
+  name        String    @db.VarChar(500)
+  password    String    @db.VarChar(500)
+  phoneNumber String    @db.VarChar(50)
+  avatar      String?   @db.VarChar(1000)
+  dateOfBirth DateTime?
+  gender      Gender?
+
+  preferredLanguageId String?   @db.VarChar(10)
+  preferredLanguage   Language? @relation("PreferredLanguage", fields: [preferredLanguageId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  // Này có thể dùng để thực hiện chức năng quên mật khẩu, đăng nhập 2 bước
+  totpSecret                  String?               @db.VarChar(1000)
+  status                      UserStatus            @default(INACTIVE)
+  roleId                      Int
+  role                        Role                  @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  userRoles                   UserRole[]
+  devices                     Device[] // Liên kết 1-n với Device
+  refreshTokens               RefreshToken[]
+  socialAccounts              SocialAccount[]
+  addresses                   UserAddress[]
+  carts                       CartItem[]
+  orders                      Order[]
+  reviews                     Review[]
+  createdPermissions          Permission[]          @relation("PermissionCreatedBy")
+  updatedPermissions          Permission[]          @relation("PermissionUpdatedBy")
+  deletedPermissions          Permission[]          @relation("PermissionDeletedBy")
+  createdRoles                Role[]                @relation("RoleCreatedBy")
+  updatedRoles                Role[]                @relation("RoleUpdatedBy")
+  deletedRoles                Role[]                @relation("RoleDeletedBy")
+  createdProducts             Product[]             @relation("ProductCreatedBy")
+  updatedProducts             Product[]             @relation("ProductUpdatedBy")
+  deletedProducts             Product[]             @relation("ProductDeletedBy")
+  createdCategories           Category[]            @relation("CategoryCreatedBy")
+  updatedCategories           Category[]            @relation("CategoryUpdatedBy")
+  deletedCategories           Category[]            @relation("CategoryDeletedBy")
+  createdSKUS                 SKU[]                 @relation("SKUCreatedBy")
+  updatedSKUS                 SKU[]                 @relation("SKUUpdatedBy")
+  deletedSKUS                 SKU[]                 @relation("SKUDeletedBy")
+  createdLanguages            Language[]            @relation("LanguageCreatedBy")
+  updatedLanguages            Language[]            @relation("LanguageUpdatedBy")
+  deletedLanguages            Language[]            @relation("LanguageDeletedBy")
+  createdBrands               Brand[]               @relation("BrandCreatedBy")
+  updatedBrands               Brand[]               @relation("BrandUpdatedBy")
+  deletedBrands               Brand[]               @relation("BrandDeletedBy")
+  createdProductTranslations  ProductTranslation[]  @relation("ProductTranslationCreatedBy")
+  updatedProductTranslations  ProductTranslation[]  @relation("ProductTranslationUpdatedBy")
+  deletedProductTranslations  ProductTranslation[]  @relation("ProductTranslationDeletedBy")
+  createdCategoryTranslations CategoryTranslation[] @relation("CategoryTranslationCreatedBy")
+  updatedCategoryTranslations CategoryTranslation[] @relation("CategoryTranslationUpdatedBy")
+  deletedCategoryTranslations CategoryTranslation[] @relation("CategoryTranslationDeletedBy")
+  createdBrandTranslations    BrandTranslation[]    @relation("BrandTranslationCreatedBy")
+  updatedBrandTranslations    BrandTranslation[]    @relation("BrandTranslationUpdatedBy")
+  deletedBrandTranslations    BrandTranslation[]    @relation("BrandTranslationDeletedBy")
+  createdOrders               Order[]               @relation("OrderCreatedBy")
+  updatedOrders               Order[]               @relation("OrderUpdatedBy")
+  deletedOrders               Order[]               @relation("OrderDeletedBy")
+  soldOrders                  Order[]               @relation("Shop")
+  createdUserTranslations     UserTranslation[]     @relation("UserTranslationCreatedBy")
+  updatedUserTranslations     UserTranslation[]     @relation("UserTranslationUpdatedBy")
+  deletedUserTranslations     UserTranslation[]     @relation("UserTranslationDeletedBy")
+  userTranslations            UserTranslation[]     @relation("User")
+  deletedUserAddresses        UserAddress[]         @relation("UserAddressDeletedBy")
+  sentMessages                Message[]             @relation("FromUser")
+  receivedMessages            Message[]             @relation("ToUser")
+  webSockets                  Websocket[]
+  medias                      Media[]               @relation("MediaCreatedBy")
+  updatedMedias               Media[]               @relation("MediaUpdatedBy")
+  deletedMedias               Media[]               @relation("MediaDeletedBy")
+  shop                        Shop?
+  createdPosTabs              PosTab[]              @relation("PosTabCreatedBy")
+  customerPosTabs             PosTab[]              @relation("PosTabCustomer")
+  assignedUserRoles           UserRole[]            @relation("UserRoleAssignedBy")
+
+  // Coupon
+  createdCoupons              Coupon[]              @relation("CouponCreatedBy")
+  updatedCoupons              Coupon[]              @relation("CouponUpdatedBy")
+  deletedCoupons              Coupon[]              @relation("CouponDeletedBy")
+  couponUsages                CouponUsage[]         @relation("CouponUsageUser")
+
+  // Banner
+  createdBanners              Banner[]              @relation("BannerCreatedBy")
+
+  // Blog
+  authoredBlogs               Blog[]                @relation("BlogAuthor")
+  createdBlogs                Blog[]                @relation("BlogCreatedBy")
+  updatedBlogs                Blog[]                @relation("BlogUpdatedBy")
+  deletedBlogs                Blog[]                @relation("BlogDeletedBy")
+
+  // Payout / Commission
+  processedPayouts            SellerPayout[]        @relation("PayoutProcessedBy")
+
+  // HR / Attendance
+  attendances                 Attendance[]          @relation("AttendanceUser")
+  shifts                      EmployeeShift[]       @relation("ShiftUser")
+
+  // QR Code
+  createdQRCodes              QRCode[]              @relation("QRCodeCreatedBy")
+
+  // Notifications
+  notifications               Notification[]        @relation("NotificationUser")
+
+  // Conversations
+  conversationParticipants    ConversationParticipant[] @relation("ConversationParticipant")
+  conversationMessages        ConversationMessage[]     @relation("ConversationMessageSender")
+
+  // 1 user có thể tạo ra nhiều user khác
+  // 1 user chỉ có thể được tạo ra bởi 1 user khác
+  // Tự quan hệ 1-n
+  createdById  Int?
+  createdBy    User?  @relation("CreatorUsers", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdUsers User[] @relation("CreatorUsers")
+
+  updatedById  Int?
+  updatedBy    User?  @relation("UpdatorUsers", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedUsers User[] @relation("UpdatorUsers")
+  deletedById  Int?
+  deletedBy    User?  @relation("DeletorUsers", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedUsers User[] @relation("DeletorUsers")
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+}
+
+model UserTranslation {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  user        User     @relation("User", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  languageId  String
+  language    Language @relation(fields: [languageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name        String?  @db.VarChar(500)
+  description String?
+
+  createdById Int?
+  createdBy   User? @relation("UserTranslationCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("UserTranslationUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("UserTranslationDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+}
+
+model VerificationCode {
+  id    Int                  @id @default(autoincrement())
+  email String               @db.VarChar(500)
+  code  String               @db.VarChar(50)
+  type  VerificationCodeType
+
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@unique([email, type])
+  @@index([email, code, type])
+  @@index([expiresAt])
+}
+
+model Device {
+  id            Int            @id @default(autoincrement())
+  userId        Int
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userAgent     String
+  ip            String
+  lastActive    DateTime       @updatedAt // Thay updatedAt bằng lastActive cho ý nghĩa rõ hơn
+  createdAt     DateTime       @default(now())
+  isActive      Boolean        @default(true) // Trạng thái thiết bị (đang login hay đã logout)
+  refreshTokens RefreshToken[] // Liên kết 1-n với RefreshToken
+
+  @@unique([userId, userAgent])
+}
+
+model RefreshToken {
+  token     String   @unique @db.VarChar(1000)
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  deviceId  Int // Foreign key tới Device
+  device    Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@unique([deviceId])
+  @@index([expiresAt])
+}
+
+model Permission {
+  id          Int        @id @default(autoincrement())
+  name        String     @db.VarChar(500)
+  description String     @default("")
+  path        String     @db.VarChar(1000)
+  method      HTTPMethod
+  module      String     @default("") @db.VarChar(500)
+  roles       Role[]
+
+  createdById Int?
+  createdBy   User? @relation("PermissionCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("PermissionUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("PermissionDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+  @@index([path, method])
+}
+
+model Role {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique @db.VarChar(500)
+  description String       @default("")
+  isActive    Boolean      @default(true)
+  permissions Permission[]
+  users       User[]
+  userRoles   UserRole[]
+
+  createdById Int?
+  createdBy   User? @relation("RoleCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("RoleUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("RoleDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+}
+
+model Product {
+  id                  Int                  @id @default(autoincrement())
+  publishedAt         DateTime?
+  name                String               @db.VarChar(500)
+  slug                String?              @unique @db.VarChar(500)
+  basePrice           Float
+  virtualPrice        Float
+  brandId             Int
+  brand               Brand                @relation(fields: [brandId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  images              String[]
+  categories          Category[]
+  /// [Variants]
+  variants            Json
+  skus                SKU[]
+  reviews             Review[]
+  productTranslations ProductTranslation[]
+  orders              Order[]
+  productSKUSnapshots ProductSKUSnapshot[]
+
+  createdById Int
+  createdBy   User  @relation("ProductCreatedBy", fields: [createdById], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("ProductUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("ProductDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+}
+
+model ProductTranslation {
+  id          Int      @id @default(autoincrement())
+  productId   Int
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  languageId  String
+  language    Language @relation(fields: [languageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name        String   @db.VarChar(500)
+  description String
+
+  createdById Int?
+  createdBy   User? @relation("ProductTranslationCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("ProductTranslationUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("ProductTranslationDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+  @@index([productId])
+}
+
+model Category {
+  id                   Int                   @id @default(autoincrement())
+  products             Product[]
+  name                 String                @db.VarChar(500)
+  logo                 String?               @db.VarChar(1000)
+  parentCategoryId     Int?
+  parentCategory       Category?             @relation("ParentCategoryCategories", fields: [parentCategoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  childrenCategories   Category[]            @relation("ParentCategoryCategories")
+  categoryTranslations CategoryTranslation[]
+
+  createdById Int?
+  createdBy   User? @relation("CategoryCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("CategoryUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("CategoryDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+}
+
+model CategoryTranslation {
+  id          Int      @id @default(autoincrement())
+  categoryId  Int
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  languageId  String
+  language    Language @relation(fields: [languageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name        String   @db.VarChar(500)
+  description String
+
+  createdById Int?
+  createdBy   User? @relation("CategoryTranslationCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("CategoryTranslationUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("CategoryTranslationDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+}
+
+model SKU {
+  id                  Int                  @id @default(autoincrement())
+  value               String               @db.VarChar(500)
+  price               Float
+  stock               Int
+  reservedStock       Int                  @default(0)
+  version             Int                  @default(0)
+  barcode             String?              @unique @db.VarChar(100)
+  image               String
+  productId           Int
+  product             Product              @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  cartItems           CartItem[]
+  productSKUSnapshots ProductSKUSnapshot[]
+  posTabItems         PosTabItem[]
+
+  createdById Int
+  createdBy   User  @relation("SKUCreatedBy", fields: [createdById], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("SKUUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("SKUDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+  @@index([productId])
+}
+
+model Brand {
+  id                Int                @id @default(autoincrement())
+  logo              String             @db.VarChar(1000)
+  products          Product[]
+  brandTranslations BrandTranslation[]
+  name              String             @db.VarChar(500)
+
+  createdById Int?
+  createdBy   User? @relation("BrandCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("BrandUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("BrandDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+}
+
+model BrandTranslation {
+  id          Int      @id @default(autoincrement())
+  brandId     Int
+  brand       Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  languageId  String
+  language    Language @relation(fields: [languageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  name        String   @db.VarChar(500)
+  description String
+
+  createdById Int?
+  createdBy   User? @relation("BrandTranslationCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("BrandTranslationUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("BrandTranslationDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+}
+
+model CartItem {
+  id       Int  @id @default(autoincrement())
+  quantity Int
+  skuId    Int
+  sku      SKU  @relation(fields: [skuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId   Int
+  user     User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, skuId])
+  @@index([userId])
+}
+
+model ProductSKUSnapshot {
+  id          Int    @id @default(autoincrement())
+  productName String @db.VarChar(500)
+  skuPrice    Float
+  image       String
+  skuValue    String @db.VarChar(500)
+  skuId       Int?
+  sku         SKU?   @relation(fields: [skuId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  orderId     Int?
+  order       Order? @relation(fields: [orderId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  quantity            Int
+  productId           Int?
+  product             Product? @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  /// [ProductTranslations]
+  productTranslations Json
+
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id          Int                  @id @default(autoincrement())
+  orderNumber String               @unique @default(cuid()) @db.VarChar(120)
+  idempotencyKey String?           @unique @db.VarChar(120)
+  userId      Int
+  user        User                 @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  status      OrderStatus
+  channel     OrderChannel         @default(ONLINE)
+  subtotal    Float                @default(0)
+  shippingFee Float                @default(0)
+  taxAmount   Float                @default(0)
+  discountAmount Float             @default(0)
+  totalAmount Float                @default(0)
+  currency    String               @default("VND") @db.VarChar(10)
+  items       ProductSKUSnapshot[]
+  products    Product[]
+  reviews     Review[]
+  commissions AdminCommission[]
+  /// [Receiver]
+  receiver    Json
+  note        String?              @db.VarChar(1000)
+  cancelReason String?             @db.VarChar(1000)
+  // Coupon
+  couponId    Int?
+  coupon      Coupon?              @relation(fields: [couponId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  shopId      Int?
+  shop        User?                @relation("Shop", fields: [shopId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  paymentId   Int
+  payment     Payment              @relation(fields: [paymentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  posTabId    Int?                 @unique
+  posTab      PosTab?              @relation(fields: [posTabId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdById Int?
+  createdBy   User?                @relation("OrderCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User?                @relation("OrderUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User?                @relation("OrderDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  cancelledAt DateTime?
+  confirmedAt DateTime?
+  shippedAt DateTime?
+  deliveredAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+  @@index([status, deletedAt])
+  @@index([orderNumber])
+  @@index([userId, status, deletedAt])
+}
+
+model Payment {
+  id              Int           @id @default(autoincrement())
+  orders          Order[]
+  status          PaymentStatus @default(PENDING)
+  method          PaymentMethod @default(BANK_TRANSFER)
+  gateway         String        @default("INTERNAL") @db.VarChar(100)
+  code            String        @unique @default(cuid()) @db.VarChar(100)
+  amount          Float         @default(0)
+  currency        String        @default("VND") @db.VarChar(10)
+  idempotencyKey  String?       @unique @db.VarChar(120)
+  referenceNumber String?       @db.VarChar(255)
+  failureReason   String?       @db.VarChar(500)
+  metadata        Json?
+  expiresAt       DateTime?
+  paidAt          DateTime?
+  cancelledAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, method])
+  @@index([code])
+}
+
+model Websocket {
+  id        String   @id
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdAt DateTime @default(now())
+}
+
+model Review {
+  id          Int           @id @default(autoincrement())
+  content     String
+  rating      Int
+  orderId     Int
+  order       Order         @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productId   Int
+  product     Product       @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  userId      Int
+  user        User          @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  medias      ReviewMedia[]
+  updateCount Int           @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([orderId, productId])
+  @@index([userId])
+  @@index([productId])
+}
+
+model ReviewMedia {
+  id       Int       @id @default(autoincrement())
+  url      String    @db.VarChar(1000)
+  type     MediaType
+  reviewId Int
+  review   Review    @relation(fields: [reviewId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  createdAt DateTime @default(now())
+}
+
+model PaymentTransaction {
+  id                 Int      @id @default(autoincrement())
+  gateway            String   @db.VarChar(100)
+  transactionDate    DateTime @default(now())
+  accountNumber      String?  @db.VarChar(100)
+  subAccount         String?  @db.VarChar(250)
+  amountIn           Int      @default(0)
+  amountOut          Int      @default(0)
+  accumulated        Int      @default(0)
+  code               String?  @db.VarChar(250)
+  transactionContent String?  @db.Text
+  referenceNumber    String?  @db.VarChar(255)
+  body               String?  @db.Text
+
+  createdAt DateTime @default(now())
+}
+
+model Message {
+  id         Int    @id @default(autoincrement())
+  fromUserId Int
+  fromUser   User   @relation("FromUser", fields: [fromUserId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  toUserId   Int
+  toUser     User   @relation("ToUser", fields: [toUserId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  content    String
+
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  CANCELLED
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PENDING_PICKUP
+  PENDING_DELIVERY
+  DELIVERED
+  RETURNED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  COD
+  STORE_CASH
+  MOMO
+  VNPAY
+  SEPAY
+}
+
+enum OrderChannel {
+  ONLINE
+  POS
+}
+
+enum PosTabStatus {
+  OPEN
+  CHECKED_OUT
+  CANCELLED
+}
+
+enum OutboxStatus {
+  PENDING
+  PROCESSING
+  PROCESSED
+  FAILED
+}
+
+enum VerificationCodeType {
+  REGISTER
+  FORGOT_PASSWORD
+  LOGIN
+  DISABLE_2FA
+  PHONE_LOGIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+}
+
+enum HTTPMethod {
+  GET
+  POST
+  PUT
+  DELETE
+  PATCH
+  OPTIONS
+  HEAD
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum AddressType {
+  HOME
+  OFFICE
+  BILLING
+  OTHER
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum MediaStatus {
+  PENDING // Presigned URL issued, upload not confirmed
+  UPLOADED // Successfully uploaded to S3
+  FAILED // Upload failed or validation rejected
+}
+
+model Media {
+  id     Int         @id @default(autoincrement())
+  url    String      @db.VarChar(2000) // CDN / S3 URL
+  key    String      @unique @db.VarChar(1000) // S3 object key
+  type   MediaType
+  status MediaStatus @default(PENDING)
+
+  // File metadata
+  filename String  @db.VarChar(500) // Original filename
+  mimeType String  @db.VarChar(100) // e.g., image/webp, video/mp4
+  size     Int     @default(0) // in bytes
+  width    Int? // pixels (images)
+  height   Int? // pixels (images)
+  duration Float? // seconds (videos)
+  blurhash String? @db.VarChar(200) // Placeholder blur hash
+
+  // Categorization
+  folder   String  @db.VarChar(100) // e.g., products, avatars, banners
+  isPublic Boolean @default(true)
+
+  // Ownership
+  createdById Int
+  createdBy   User @relation("MediaCreatedBy", fields: [createdById], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  updatedById Int?
+  updatedBy   User? @relation("MediaUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedById Int?
+  deletedBy   User? @relation("MediaDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([createdById, folder, status])
+  @@index([folder, status, deletedAt])
+  @@index([status, createdAt]) // Cleanup job: find stale PENDING
+  @@index([deletedAt])
+}
+
+enum SocialProvider {
+  GOOGLE
+  FACEBOOK
+}
+
+model UserAddress {
+  id     Int  @id @default(autoincrement())
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  // Contact info for this address
+  recipientName String @db.VarChar(200)
+  phoneNumber   String @db.VarChar(50)
+
+  // Purpose / type
+  type      AddressType @default(HOME)
+  isDefault Boolean     @default(false)
+
+  // GiaoHangNhanh-compatible structured address
+  provinceId   Int // GHN ProvinceID
+  provinceName String @db.VarChar(200)
+  districtId   Int // GHN DistrictID
+  districtName String @db.VarChar(200)
+  wardCode     String @db.VarChar(20) // GHN WardCode (string)
+  wardName     String @db.VarChar(200)
+  detail       String @db.VarChar(500) // Street, building, apartment
+
+  // Optional geolocation
+  latitude  Float?
+  longitude Float?
+
+  // Optional postal & country
+  postalCode  String? @db.VarChar(20)
+  countryCode String  @default("VN") @db.VarChar(10)
+
+  // Verification & notes
+  isVerified Boolean @default(false)
+  note       String? @db.VarChar(500) // Delivery instructions
+
+  deletedById Int?
+  deletedBy   User? @relation("UserAddressDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([userId, deletedAt])
+  @@index([userId, isDefault])
+}
+
+model Shop {
+  id     Int  @id @default(autoincrement())
+  userId Int  @unique
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  posTabs PosTab[]
+  payouts SellerPayout[]
+  attendances Attendance[]
+  shifts      EmployeeShift[]
+
+  // Shop info
+  name        String  @db.VarChar(500)
+  phoneNumber String  @db.VarChar(50)
+  email       String? @db.VarChar(500)
+
+  // GHN-compatible structured address (pickup point)
+  provinceId   Int
+  provinceName String @db.VarChar(200)
+  districtId   Int
+  districtName String @db.VarChar(200)
+  wardCode     String @db.VarChar(20)
+  wardName     String @db.VarChar(200)
+  detail       String @db.VarChar(500)
+
+  // GHN integration
+  ghnShopId Int? // Shop ID returned from GHN API
+
+  // Commission
+  commissionRate Float @default(0.05) // 5% default
+
+  // Status
+  isActive Boolean @default(true)
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+  @@index([ghnShopId])
+}
+
+model SocialAccount {
+  id         Int            @id @default(autoincrement())
+  provider   SocialProvider
+  providerId String         @db.VarChar(500)
+  userId     Int
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  email      String?        @db.VarChar(500)
+  name       String?        @db.VarChar(500)
+  avatar     String?        @db.VarChar(1000)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([provider, providerId])
+  @@index([userId])
+}
+
+model UserRole {
+  userId       Int
+  user         User  @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  roleId       Int
+  role         Role  @relation(fields: [roleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  assignedById Int?
+  assignedBy   User? @relation("UserRoleAssignedBy", fields: [assignedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt    DateTime @default(now())
+
+  @@id([userId, roleId])
+  @@index([roleId])
+  @@index([assignedById])
+}
+
+model PosTab {
+  id           Int          @id @default(autoincrement())
+  code         String       @unique @db.VarChar(100)
+  name         String       @db.VarChar(255)
+  status       PosTabStatus @default(OPEN)
+  note         String?      @db.VarChar(1000)
+  shopId       Int
+  shop         Shop         @relation(fields: [shopId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  createdById  Int
+  createdBy    User         @relation("PosTabCreatedBy", fields: [createdById], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  customerId   Int?
+  customer     User?        @relation("PosTabCustomer", fields: [customerId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  items        PosTabItem[]
+  order        Order?
+  checkedOutAt DateTime?
+  closedAt     DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([shopId, status, updatedAt])
+  @@index([createdById, status])
+  @@index([customerId])
+}
+
+model PosTabItem {
+  id        Int      @id @default(autoincrement())
+  tabId      Int
+  tab       PosTab   @relation(fields: [tabId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  skuId      Int
+  sku       SKU      @relation(fields: [skuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  quantity   Int
+  unitPrice  Float
+  note       String? @db.VarChar(500)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([tabId, skuId])
+  @@index([skuId])
+}
+
+model OutboxEvent {
+  id            String       @id @default(cuid())
+  aggregateType String       @db.VarChar(100)
+  aggregateId   String       @db.VarChar(100)
+  eventType     String       @db.VarChar(150)
+  payload       Json
+  status        OutboxStatus @default(PENDING)
+  availableAt   DateTime     @default(now())
+  processedAt   DateTime?
+  attempts      Int          @default(0)
+  lastError     String?      @db.VarChar(1000)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@index([status, availableAt])
+  @@index([aggregateType, aggregateId])
+}
+
+// ─── Coupon / Discount ─────────────────────────────────────────────────────
+
+enum CouponType {
+  PERCENTAGE
+  FIXED_AMOUNT
+  FREE_SHIPPING
+}
+
+enum CouponStatus {
+  ACTIVE
+  INACTIVE
+  EXPIRED
+}
+
+model Coupon {
+  id             Int          @id @default(autoincrement())
+  code           String       @unique @db.VarChar(50)
+  type           CouponType
+  value          Float        // percentage (0-100) or fixed amount
+  minOrderAmount Float        @default(0)
+  maxDiscount    Float?       // cap for percentage coupons
+  usageLimit     Int?         // null = unlimited
+  usageCount     Int          @default(0)
+  perUserLimit   Int          @default(1)
+  status         CouponStatus @default(ACTIVE)
+  startAt        DateTime?
+  endAt          DateTime?
+  description    String?      @db.VarChar(500)
+  orders         Order[]
+  usages         CouponUsage[]
+
+  createdById Int?
+  createdBy   User? @relation("CouponCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("CouponUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("CouponDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([code])
+  @@index([status, startAt, endAt])
+  @@index([deletedAt])
+}
+
+model CouponUsage {
+  id       Int    @id @default(autoincrement())
+  couponId Int
+  coupon   Coupon @relation(fields: [couponId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId   Int
+  user     User   @relation("CouponUsageUser", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  orderId  Int    @unique
+  createdAt DateTime @default(now())
+
+  @@unique([couponId, userId, orderId])
+  @@index([userId])
+}
+
+// ─── Banner ────────────────────────────────────────────────────────────────
+
+enum BannerPlacement {
+  HOME_HERO
+  HOME_SECONDARY
+  CATEGORY_TOP
+  PRODUCT_SIDEBAR
+  FLASH_SALE
+}
+
+model Banner {
+  id           Int             @id @default(autoincrement())
+  title        String          @db.VarChar(255)
+  imageUrl     String          @db.VarChar(2000)
+  linkUrl      String?         @db.VarChar(2000)
+  placement    BannerPlacement @default(HOME_HERO)
+  displayOrder Int             @default(0)
+  isActive     Boolean         @default(true)
+  startAt      DateTime?
+  endAt        DateTime?
+
+  createdById Int?
+  createdBy   User? @relation("BannerCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([placement, isActive, startAt, endAt])
+  @@index([deletedAt])
+}
+
+// ─── Blog / CMS ────────────────────────────────────────────────────────────
+
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model BlogCategory {
+  id    Int    @id @default(autoincrement())
+  name  String @db.VarChar(200)
+  slug  String @unique @db.VarChar(200)
+  blogs Blog[]
+
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([deletedAt])
+}
+
+model BlogTag {
+  id    Int    @id @default(autoincrement())
+  name  String @unique @db.VarChar(100)
+  slug  String @unique @db.VarChar(100)
+  blogs Blog[]
+
+  createdAt DateTime @default(now())
+}
+
+model Blog {
+  id              Int              @id @default(autoincrement())
+  slug            String           @unique @db.VarChar(500)
+  status          BlogStatus       @default(DRAFT)
+  coverImage      String?          @db.VarChar(2000)
+  readTimeMinutes Int              @default(0)
+  viewCount       Int              @default(0)
+  publishedAt     DateTime?
+  categoryId      Int?
+  category        BlogCategory?    @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  tags            BlogTag[]
+  translations    BlogTranslation[]
+
+  authorId    Int
+  author      User  @relation("BlogAuthor", fields: [authorId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  createdById Int?
+  createdBy   User? @relation("BlogCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  updatedById Int?
+  updatedBy   User? @relation("BlogUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedById Int?
+  deletedBy   User? @relation("BlogDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  deletedAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status, publishedAt, deletedAt])
+  @@index([slug])
+  @@index([deletedAt])
+}
+
+model BlogTranslation {
+  id              Int      @id @default(autoincrement())
+  blogId          Int
+  blog            Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  languageId      String
+  language        Language @relation(fields: [languageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  title           String   @db.VarChar(500)
+  /// [ContentBlocks] — array of { type, data } blocks
+  content         Json
+  metaTitle       String?  @db.VarChar(200)
+  metaDescription String?  @db.VarChar(500)
+  excerpt         String?  @db.VarChar(500)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([blogId, languageId])
+  @@index([blogId])
+}
+
+// ─── Seller Payout / Commission ────────────────────────────────────────────
+
+enum PayoutStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+}
+
+model SellerPayout {
+  id              Int          @id @default(autoincrement())
+  shopId          Int
+  shop            Shop         @relation(fields: [shopId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  amount          Float
+  commissionDeducted Float     @default(0)
+  netAmount       Float        // amount - commissionDeducted
+  status          PayoutStatus @default(PENDING)
+  periodStart     DateTime
+  periodEnd       DateTime
+  referenceNumber String?      @db.VarChar(255)
+  note            String?      @db.VarChar(500)
+  paidAt          DateTime?
+
+  processedById Int?
+  processedBy   User? @relation("PayoutProcessedBy", fields: [processedById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([shopId, status])
+  @@index([status, periodStart])
+}
+
+model AdminCommission {
+  id        Int                @id @default(autoincrement())
+  orderId   Int
+  order     Order              @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  amount    Float
+  rate      Float              // snapshot of commissionRate at time of order
+  status    CommissionStatus   @default(PENDING)
+  collectedAt DateTime?
+  createdAt   DateTime         @default(now())
+
+  @@index([orderId])
+  @@index([status])
+}
+
+enum CommissionStatus {
+  PENDING
+  COLLECTED
+}
+
+// ─── Feature Flags ─────────────────────────────────────────────────────────
+
+model FeatureFlag {
+  key         String  @id @db.VarChar(100)
+  isEnabled   Boolean @default(true)
+  description String  @default("") @db.VarChar(500)
+  updatedAt   DateTime @updatedAt
+}
+
+// ─── HR / Attendance ───────────────────────────────────────────────────────
+
+enum ClockMethod {
+  QR
+  PIN
+  MANUAL
+}
+
+model Attendance {
+  id           Int         @id @default(autoincrement())
+  userId       Int
+  user         User        @relation("AttendanceUser", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  shopId       Int
+  shop         Shop        @relation(fields: [shopId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  clockIn      DateTime
+  clockOut     DateTime?
+  clockInMethod  ClockMethod @default(MANUAL)
+  clockOutMethod ClockMethod?
+  note         String?     @db.VarChar(500)
+  totalMinutes Int?        // computed on clock-out
+  date         DateTime    // date of the work day (for easy querying)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, date])
+  @@index([shopId, date])
+}
+
+model EmployeeShift {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation("ShiftUser", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  shopId    Int
+  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  date      DateTime // date of the shift
+  startTime String   @db.VarChar(5) // "08:00"
+  endTime   String   @db.VarChar(5) // "17:00"
+  note      String?  @db.VarChar(500)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, date])
+  @@index([shopId, date])
+}
+
+// ─── QR Code ───────────────────────────────────────────────────────────────
+
+enum QRCodeType {
+  PRODUCT_SKU
+  USER_IDENTITY
+  SHOP
+  ATTENDANCE
+}
+
+model QRCode {
+  id          Int        @id @default(autoincrement())
+  type        QRCodeType
+  referenceId String     @db.VarChar(100) // ID of the referenced entity
+  code        String     @unique @db.VarChar(200) // encoded value
+  isActive    Boolean    @default(true)
+  expiresAt   DateTime?
+
+  createdById Int?
+  createdBy   User? @relation("QRCodeCreatedBy", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  createdAt   DateTime @default(now())
+
+  @@index([type, referenceId])
+  @@index([code])
+}
+
+// ─── Notifications ─────────────────────────────────────────────────────────
+
+enum NotificationType {
+  ORDER_STATUS_CHANGED
+  PAYMENT_SUCCESS
+  PAYMENT_FAILED
+  NEW_MESSAGE
+  REVIEW_RECEIVED
+  PAYOUT_PROCESSED
+  SYSTEM
+}
+
+model Notification {
+  id        Int              @id @default(autoincrement())
+  userId    Int
+  user      User             @relation("NotificationUser", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  type      NotificationType
+  title     String           @db.VarChar(255)
+  body      String           @db.VarChar(1000)
+  data      Json?            // extra context (orderId, paymentCode, etc.)
+  isRead    Boolean          @default(false)
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  @@index([userId, isRead, createdAt])
+  @@index([userId, createdAt])
+}
+
+// ─── Conversations / Chat ──────────────────────────────────────────────────
+
+enum ConversationType {
+  DIRECT        // user ↔ user
+  GROUP         // multi-user
+  AI_SUPPORT    // user ↔ AI bot
+  SELLER_SUPPORT // customer ↔ seller
+  ADMIN_SUPPORT  // user ↔ admin
+}
+
+model Conversation {
+  id           Int                      @id @default(autoincrement())
+  type         ConversationType         @default(DIRECT)
+  title        String?                  @db.VarChar(255)
+  participants ConversationParticipant[]
+  messages     ConversationMessage[]
+  lastMessageAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lastMessageAt])
+}
+
+enum ParticipantRole {
+  OWNER
+  MEMBER
+  AI_BOT
+}
+
+model ConversationParticipant {
+  id             Int          @id @default(autoincrement())
+  conversationId Int
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  userId         Int
+  user           User         @relation("ConversationParticipant", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  role           ParticipantRole @default(MEMBER)
+  lastReadAt     DateTime?
+  joinedAt       DateTime     @default(now())
+
+  @@unique([conversationId, userId])
+  @@index([userId])
+}
+
+model ConversationMessage {
+  id             Int          @id @default(autoincrement())
+  conversationId Int
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  senderId       Int
+  sender         User         @relation("ConversationMessageSender", fields: [senderId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  content        String       @db.Text
+  /// [MessageAttachments] optional media attachments
+  attachments    Json?
+  isAiGenerated  Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+}

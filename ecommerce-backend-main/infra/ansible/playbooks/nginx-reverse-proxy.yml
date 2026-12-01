@@ -1,0 +1,43 @@
+---
+- name: Configure NGINX reverse proxy for ecommerce backend
+  hosts: reverse_proxy
+  become: true
+
+  vars:
+    backend_upstream_host: api.example.com
+    backend_upstream_port: 80
+    server_name: api.example.com
+
+  tasks:
+    - name: Install NGINX
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Render NGINX site config
+      ansible.builtin.template:
+        src: ../templates/nginx-ecommerce.conf.j2
+        dest: /etc/nginx/sites-available/ecommerce-backend.conf
+        mode: '0644'
+
+    - name: Enable site
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/ecommerce-backend.conf
+        dest: /etc/nginx/sites-enabled/ecommerce-backend.conf
+        state: link
+
+    - name: Disable default site
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+
+    - name: Validate NGINX config
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Restart NGINX
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
+        enabled: true

@@ -1,0 +1,126 @@
+name: Deploy Production AWS
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - CI
+    types:
+      - completed
+
+concurrency:
+  group: deploy-production-${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    if: >-
+      ${{
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_branch == 'main'
+        )
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://${{ vars.PRODUCTION_SERVER_NAME }}
+
+    steps:
+      - name: Resolve deploy ref
+        id: deploy-ref
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "sha=${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+          else
+            echo "sha=${{ github.event.workflow_run.head_sha }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.deploy-ref.outputs.sha }}
+
+      - name: Set image metadata
+        id: image
+        run: |
+          IMAGE_REPO="ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')"
+          IMAGE_TAG="${{ steps.deploy-ref.outputs.sha }}"
+          echo "repo=$IMAGE_REPO" >> "$GITHUB_OUTPUT"
+          echo "tag=$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+          echo "image=$IMAGE_REPO:$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push production image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ steps.image.outputs.image }}
+            ${{ steps.image.outputs.repo }}:latest
+
+      - name: Create deploy env file
+        run: |
+          cat > .deploy.env <<EOF
+          APP_IMAGE=${{ steps.image.outputs.image }}
+          NGINX_SERVER_NAME=${{ vars.PRODUCTION_SERVER_NAME }}
+          TRUST_PROXY_HOPS=1
+          EOF
+
+      - name: Prepare SSH
+        env:
+          PROD_HOST: ${{ vars.AWS_PROD_HOST }}
+          PROD_PORT: ${{ vars.AWS_PROD_SSH_PORT }}
+          PROD_SSH_KEY: ${{ secrets.AWS_PROD_SSH_KEY }}
+        run: |
+          PROD_PORT="${PROD_PORT:-22}"
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$PROD_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p "$PROD_PORT" -H "$PROD_HOST" >> ~/.ssh/known_hosts
+
+      - name: Sync deploy files to AWS server
+        env:
+          PROD_HOST: ${{ vars.AWS_PROD_HOST }}
+          PROD_PORT: ${{ vars.AWS_PROD_SSH_PORT }}
+          PROD_USER: ${{ vars.AWS_PROD_USER }}
+        run: |
+          PROD_PORT="${PROD_PORT:-22}"
+          ssh -p "$PROD_PORT" "$PROD_USER@$PROD_HOST" 'mkdir -p ~/apps/ecommerce-backend/deploy/aws/ec2 ~/apps/ecommerce-backend/infra/nginx'
+          scp -P "$PROD_PORT" docker-compose.server.yml "$PROD_USER@$PROD_HOST:~/apps/ecommerce-backend/docker-compose.server.yml"
+          scp -P "$PROD_PORT" infra/nginx/nginx.server.conf.template "$PROD_USER@$PROD_HOST:~/apps/ecommerce-backend/infra/nginx/nginx.server.conf.template"
+          scp -P "$PROD_PORT" deploy/aws/ec2/remote-deploy.sh "$PROD_USER@$PROD_HOST:~/apps/ecommerce-backend/deploy/aws/ec2/remote-deploy.sh"
+          scp -P "$PROD_PORT" .deploy.env "$PROD_USER@$PROD_HOST:~/apps/ecommerce-backend/.deploy.env"
+
+      - name: Deploy on AWS server
+        env:
+          PROD_HOST: ${{ vars.AWS_PROD_HOST }}
+          PROD_PORT: ${{ vars.AWS_PROD_SSH_PORT }}
+          PROD_USER: ${{ vars.AWS_PROD_USER }}
+          GHCR_READ_USERNAME: ${{ vars.GHCR_READ_USERNAME }}
+          GHCR_READ_TOKEN: ${{ secrets.GHCR_READ_TOKEN }}
+        run: |
+          PROD_PORT="${PROD_PORT:-22}"
+          ssh -p "$PROD_PORT" "$PROD_USER@$PROD_HOST" \
+            "chmod +x ~/apps/ecommerce-backend/deploy/aws/ec2/remote-deploy.sh && \
+             APP_DIR=~/apps/ecommerce-backend \
+             GHCR_USERNAME='$GHCR_READ_USERNAME' \
+             GHCR_TOKEN='$GHCR_READ_TOKEN' \
+             bash ~/apps/ecommerce-backend/deploy/aws/ec2/remote-deploy.sh"

@@ -1,0 +1,30 @@
+# Test Cases - Roles (Admin)
+
+## Mục tiêu
+
+- Xác nhận luồng quản trị vai trò: tạo, danh sách, chi tiết, cập nhật, xóa, gán quyền.
+- Xác nhận ràng buộc an toàn: role hệ thống không được sửa/xóa sai chính sách.
+
+## Danh sách test case
+
+| ID      | Test Case Description                          | Require                                     | Pre-Condition                                           | Data Test Case                                           | Test Case Procedure | Expected Output                                                               |
+| ------- | ---------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------- |
+| ROLE-01 | Tạo role thành công                            | `POST /roles` tạo role mới hợp lệ               | Admin đã đăng nhập                                      | `{ name: "Moderator", description: "Nguoi kiem duyet" }` | 1) Gọi API tạo role 2) kiểm tra DB           | HTTP `201`; `isActive=true`; `permissions=[]`; cache `role:` bị invalidate    |
+| ROLE-02 | Tạo role thất bại do trùng tên                 | Không cho phép trùng role name                  | Role cùng tên đã tồn tại                                | Body tạo role trùng tên                                  | 1) Gọi API tạo role                          | HTTP `409`; `errorCode = ROLE_ALREADY_EXISTS`                                 |
+| ROLE-03 | Lấy danh sách role thành công                  | `GET /roles` trả phân trang chuẩn               | Admin có quyền xem role                                 | Query mặc định                                           | 1) Gọi API list roles                        | HTTP `200`; có `items`, `totalItems`, `page`, `size`, `totalPages`, `hasMore` |
+| ROLE-04 | Lấy danh sách role với filter/sort             | Hỗ trợ filter/sort hợp lệ                       | Có dữ liệu role                                         | Query `filters[isActive][$eq]=true&sort=name:asc`        | 1) Gọi API list với query                    | HTTP `200`; kết quả đúng điều kiện lọc/sắp xếp                                |
+| ROLE-05 | Xem chi tiết role thành công                   | `GET /roles/:id` trả role + permissions         | Role mục tiêu tồn tại                                   | `id` hợp lệ                                              | 1) Gọi API detail                            | HTTP `200`; có thông tin role và mảng permissions                             |
+| ROLE-06 | Xem chi tiết role không tồn tại                | Trả lỗi not found chuẩn                         | Role id không tồn tại                                   | `id` không có trong DB                                   | 1) Gọi API detail                            | HTTP `404`; `errorCode = ROLE_NOT_FOUND`                                      |
+| ROLE-07 | Cập nhật role thành công                       | `PATCH /roles/:id` cập nhật field hợp lệ        | Role mục tiêu tồn tại, không phải role hệ thống bị khóa | Body patch hợp lệ (description/isActive/name hợp lệ)     | 1) Gọi API update 2) kiểm tra DB             | HTTP `200`; dữ liệu cập nhật đúng; cache liên quan bị invalidate              |
+| ROLE-08 | Cập nhật role thất bại do trùng tên            | Không cho phép đổi thành tên đã tồn tại         | Đã có role khác cùng tên                                | Body `{ name: "Client" }`                                | 1) Gọi API update                            | HTTP `409`; `errorCode = ROLE_ALREADY_EXISTS`                                 |
+| ROLE-09 | Cập nhật role hệ thống bị cấm                  | Role base không được đổi sai policy             | Role mục tiêu là base role (vd `Admin`)                 | Body đổi name hoặc vô hiệu hóa                           | 1) Gọi API update base role                  | HTTP `403`; `errorCode = ROLE_IS_BASE`                                        |
+| ROLE-10 | Xóa role thành công (soft-delete)              | `DELETE /roles/:id` soft-delete đúng            | Role tồn tại và không có user sử dụng                   | `id` hợp lệ                                              | 1) Gọi API delete 2) kiểm tra DB             | HTTP `200`; `deletedAt` được set                                              |
+| ROLE-11 | Xóa role thất bại khi là role hệ thống         | Không cho xóa base role                         | Role mục tiêu là base role                              | `id` role `Admin`/`Client`                               | 1) Gọi API delete                            | HTTP `403`; `errorCode = ROLE_IS_BASE`                                        |
+| ROLE-12 | Xóa role thất bại khi còn user sử dụng         | Không cho xóa role đang được gán                | Role còn user liên kết                                  | `id` role còn user                                       | 1) Gọi API delete                            | HTTP `409`; `errorCode = ROLE_HAS_USERS`                                      |
+| ROLE-13 | Gán quyền cho role thành công                  | `PUT /roles/:id/permissions` thay thế tập quyền | Role và permissionIds đều tồn tại                       | `{ permissionIds: [1,2,3] }`                             | 1) Gọi API gán quyền 2) kiểm tra detail role | HTTP `200`; permissions khớp chính xác danh sách mới                          |
+| ROLE-14 | Gán quyền thất bại do permission không tồn tại | Phải validate toàn bộ permissionIds             | Có ít nhất một permissionId không tồn tại               | `{ permissionIds: [1, 99999] }`                          | 1) Gọi API gán quyền                         | HTTP `404`; `errorCode = ROLE_PERMISSION_NOT_FOUND`                           |
+
+## Ghi chú thực thi
+
+- Kiểm tra response envelope chuẩn và i18n key.
+- Luồng gán quyền là replace semantics: danh sách mới sẽ thay thế hoàn toàn danh sách cũ.

@@ -1,0 +1,151 @@
+{
+  "Auth": {
+    "OtpSent": "Verification code sent successfully",
+    "LoginSuccess": "Login successful",
+    "LogoutSuccess": "Logout successful",
+    "RegisterSuccess": "Registration successful",
+    "RefreshTokenSuccess": "Session refreshed",
+    "GoogleLoginSuccess": "Google login successful",
+    "FacebookLoginSuccess": "Facebook login successful",
+    "PhoneOtpSent": "Phone verification code sent successfully",
+    "PhoneLoginSuccess": "Phone login successful",
+    "PasswordResetSuccess": "Password reset successful",
+    "PasswordChangedSuccess": "Password changed successfully",
+    "TwoFactorDisabledSuccess": "Two-factor authentication disabled successfully",
+    "TwoFactorSetupSuccess": "Two-factor authentication setup initiated",
+    "TwoFactorConfirmedSuccess": "Two-factor authentication enabled successfully"
+  },
+  "General": {
+    "Ok": "Success",
+    "Created": "Created successfully",
+    "Updated": "Updated successfully",
+    "Deleted": "Deleted successfully",
+    "NoContent": "Operation completed"
+  },
+  "Role": {
+    "CreateSuccess": "Role created successfully",
+    "UpdateSuccess": "Role updated successfully",
+    "DeleteSuccess": "Role deleted successfully",
+    "PermissionsUpdated": "Role permissions updated successfully"
+  },
+  "User": {
+    "CreateSuccess": "User created successfully",
+    "QuickCreateSuccess": "Customer created successfully",
+    "UpdateSuccess": "User updated successfully",
+    "DeleteSuccess": "User deleted successfully"
+  },
+  "Profile": {
+    "UpdateSuccess": "Profile updated successfully",
+    "PasswordChanged": "Password changed successfully",
+    "DeviceRevoked": "Device has been logged out",
+    "AllDevicesRevoked": "All devices have been logged out",
+    "AccountUnlinked": "Account unlinked successfully",
+    "PhoneOtpSent": "Verification code sent to your phone",
+    "PhoneChanged": "Phone number updated successfully",
+    "EmailOtpSent": "Verification code sent to your email",
+    "EmailChanged": "Email updated successfully"
+  },
+  "Permission": {
+    "CreateSuccess": "Permission created successfully",
+    "UpdateSuccess": "Permission updated successfully",
+    "DeleteSuccess": "Permission deleted successfully"
+  },
+  "Language": {
+    "CreateSuccess": "Language created successfully",
+    "UpdateSuccess": "Language updated successfully",
+    "DeleteSuccess": "Language deleted successfully"
+  },
+  "UserAddress": {
+    "CreateSuccess": "Address added successfully",
+    "UpdateSuccess": "Address updated successfully",
+    "DeleteSuccess": "Address deleted successfully",
+    "SetDefaultSuccess": "Default address updated successfully"
+  },
+  "Media": {
+    "UploadSuccess": "File uploaded successfully",
+    "DeleteSuccess": "File deleted successfully",
+    "PresignSuccess": "Upload URL generated successfully",
+    "ConfirmSuccess": "Upload confirmed successfully"
+  },
+  "Shop": {
+    "RegisterSuccess": "Shop registered successfully",
+    "UpdateSuccess": "Shop updated successfully",
+    "GetSuccess": "Shop retrieved successfully"
+  },
+  "Catalog": {
+    "BrandCreated": "Brand created successfully",
+    "BrandUpdated": "Brand updated successfully",
+    "BrandDeleted": "Brand deleted successfully",
+    "CategoryCreated": "Category created successfully",
+    "CategoryUpdated": "Category updated successfully",
+    "CategoryDeleted": "Category deleted successfully",
+    "ProductCreated": "Product created successfully",
+    "ProductUpdated": "Product updated successfully",
+    "ProductPublished": "Product published successfully",
+    "ProductUnpublished": "Product unpublished successfully",
+    "ProductDeleted": "Product deleted successfully"
+  },
+  "Cart": {
+    "ItemAdded": "Item added to cart",
+    "ItemUpdated": "Cart item updated",
+    "ItemRemoved": "Item removed from cart"
+  },
+  "Order": {
+    "Created": "Order placed successfully",
+    "Cancelled": "Order cancelled successfully"
+  },
+  "Pos": {
+    "TabCreated": "POS tab created successfully",
+    "ItemUpserted": "Item added/updated on tab",
+    "ItemRemoved": "Item removed from tab",
+    "CheckedOut": "Tab checked out successfully"
+  },
+  "Review": {
+    "Created": "Review submitted successfully",
+    "Updated": "Review updated successfully"
+  },
+  "AI": {
+    "RecommendationsReady": "Recommendations generated",
+    "ContentGenerated": "Content generated successfully",
+    "ContentTranslated": "Content translated successfully",
+    "VariantsExtracted": "Variants extracted from images"
+  },
+  "Banner": {
+    "Created": "Banner created successfully",
+    "Updated": "Banner updated successfully",
+    "Deleted": "Banner deleted successfully"
+  },
+  "Coupon": {
+    "Valid": "Coupon applied successfully",
+    "Created": "Coupon created successfully",
+    "Updated": "Coupon updated successfully",
+    "Deleted": "Coupon deleted successfully"
+  },
+  "FeatureFlag": {
+    "Updated": "Feature flag updated successfully"
+  },
+  "HR": {
+    "ClockedIn": "Clocked in successfully",
+    "ClockedOut": "Clocked out successfully",
+    "ShiftCreated": "Shift created successfully"
+  },
+  "QR": {
+    "Generated": "QR code generated successfully",
+    "Deactivated": "QR code deactivated successfully"
+  },
+  "Conversation": {
+    "Created": "Conversation created successfully"
+  },
+  "Notification": {
+    "Read": "Notification marked as read",
+    "AllRead": "All notifications marked as read",
+    "Deleted": "Notification deleted successfully"
+  },
+  "Blog": {
+    "Created": "Blog post created successfully",
+    "Updated": "Blog post updated successfully",
+    "Published": "Blog post published successfully",
+    "Deleted": "Blog post deleted successfully",
+    "Translated": "Blog post translated successfully"
+  }
+}

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ecommerce-backend-config
+data:
+  NODE_ENV: production
+  PORT: '3000'
+  GHN_API_URL: https://online-gateway.ghn.vn/shiip/public-api
+  OPENAI_MODEL: gpt-5-mini

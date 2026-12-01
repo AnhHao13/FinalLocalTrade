@@ -1,0 +1,232 @@
+{
+  "Auth": {
+    "InvalidCredentials": "Invalid email or password",
+    "RefreshTokenRevoked": "Session expired, please login again",
+    "AccountDisabled": "Your account has been disabled",
+    "AccountLockedOut": "Account temporarily locked due to too many failed login attempts. Please try again later.",
+    "ForbiddenResource": "You do not have permission to access this resource",
+    "EmailAlreadyExists": "Email is already in use",
+    "InvalidOtp": "Invalid or expired verification code",
+    "OtpExpired": "Verification code has expired",
+    "OtpAlreadyUsed": "This verification code has already been used",
+    "EmailSendFailed": "Failed to send email, please try again",
+    "GoogleAuthFailed": "Google authentication failed",
+    "GoogleAuthUnavailable": "Google login is temporarily unavailable",
+    "FacebookAuthFailed": "Facebook authentication failed",
+    "FacebookAuthUnavailable": "Facebook login is temporarily unavailable",
+    "PhoneNotFound": "No account associated with this phone number",
+    "SmsSendFailed": "Failed to send SMS verification code, please try again",
+    "SocialAccountAlreadyLinked": "This social account is already linked to another user",
+    "PhoneAlreadyLinked": "This phone number is already linked to another account",
+    "TotpAlreadyEnabled": "Two-factor authentication is already enabled",
+    "TotpNotEnabled": "Two-factor authentication is not enabled",
+    "TwoFactorCodeRequired": "A TOTP or backup code is required",
+    "InvalidTotp": "Invalid TOTP code",
+    "AccessTokenMissing": "Access token is missing.",
+    "InvalidAccessToken": "Access token is invalid or expired.",
+    "InvalidApiKey": "API key is invalid.",
+    "AuthenticationFailed": "Authentication failed.",
+    "NoValidAuthentication": "No valid authentication provided.",
+    "UnsupportedAuthMethod": "Unsupported authentication method",
+    "ClientRoleNotFound": "Client role is not configured"
+  },
+  "General": {
+    "BadRequest": "Invalid request",
+    "NotFound": "Resource not found",
+    "Forbidden": "Access denied",
+    "Unauthorized": "Please login to continue",
+    "InternalError": "Something went wrong, please try again later",
+    "RateLimitExceeded": "Too many requests, please try again later",
+    "TooManyRequest": "Too many requests, please try again later"
+  },
+  "Validation": {
+    "Failed": "Please check your input",
+    "Invalid": "Invalid value",
+    "InvalidType": "Expected {{expected}}, received {{received}}",
+    "InvalidLiteral": "Invalid literal value, expected {{expected}}",
+    "Custom": "Validation failed",
+    "InvalidUnion": "Invalid input",
+    "InvalidUnionDiscriminator": "Invalid discriminator value",
+    "InvalidEnum": "Invalid option, expected one of: {{options}}",
+    "UnrecognizedKeys": "Unrecognized keys in object",
+    "InvalidArguments": "Invalid arguments",
+    "InvalidReturnType": "Invalid return type",
+    "InvalidDate": "Invalid date",
+    "InvalidString": "Invalid {{validation}} format",
+    "TooSmall": "Must be at least {{min}} characters",
+    "TooBig": "Must be at most {{max}} characters",
+    "InvalidIntersection": "Invalid intersection type",
+    "NotMultipleOf": "Must be a multiple of {{multipleOf}}",
+    "NotFinite": "Must be a finite number",
+    "Required": "This field is required",
+    "InvalidEmail": "Invalid email address",
+    "InvalidFormat": "Invalid format",
+    "PasswordTooWeak": "Password must contain uppercase, lowercase, number and special character",
+    "PasswordMismatch": "Passwords do not match",
+    "OnlyOne2FACodeAllowed": "Provide either a TOTP code or a backup code, not both",
+    "AtLeastOne2FACodeRequired": "A TOTP code or backup code is required",
+    "InvalidPhone": "Invalid phone number"
+  },
+  "Role": {
+    "NotFound": "Role not found",
+    "AlreadyExists": "A role with this name already exists",
+    "IsBaseRole": "Cannot modify a system base role",
+    "Inactive": "This role is currently inactive",
+    "HasUsers": "Cannot delete a role that has assigned users",
+    "PermissionNotFound": "One or more permissions were not found"
+  },
+  "User": {
+    "NotFound": "User not found",
+    "AlreadyExists": "A user with this email already exists",
+    "Blocked": "This user account has been blocked",
+    "CannotDeleteSelf": "You cannot delete your own account",
+    "CannotUpdateSelfRole": "You cannot change your own role",
+    "InvalidRole": "The specified role does not exist or is inactive",
+    "CannotModifyAdmin": "You cannot modify or delete an admin account",
+    "CannotAssignAdminRole": "You cannot assign the admin role to a user",
+    "PhoneAlreadyExists": "A user with this phone number already exists"
+  },
+  "Profile": {
+    "NotFound": "Profile not found",
+    "IncorrectPassword": "Current password is incorrect",
+    "SamePassword": "New password must be different from the current password",
+    "InvalidLanguage": "The specified preferred language does not exist",
+    "DeviceNotFound": "Device not found or does not belong to your account",
+    "LinkedAccountNotFound": "Linked social account not found",
+    "CannotUnlinkLastAuth": "Cannot unlink the last authentication method. Link another method first",
+    "PhoneAlreadyInUse": "This phone number is already linked to another account",
+    "EmailAlreadyInUse": "This email is already linked to another account",
+    "OtpSendFailed": "Failed to send verification code, please try again",
+    "InvalidOtp": "Invalid or expired verification code",
+    "SamePhone": "New phone number is the same as the current one",
+    "SameEmail": "New email is the same as the current one"
+  },
+  "Permission": {
+    "NotFound": "Permission not found",
+    "AlreadyExists": "This permission already exists"
+  },
+  "Language": {
+    "NotFound": "Language not found",
+    "AlreadyExists": "This language already exists"
+  },
+  "UserAddress": {
+    "NotFound": "Address not found",
+    "LimitReached": "You can have a maximum of 10 addresses",
+    "CannotDeleteDefault": "Cannot delete the default address. Set another address as default first",
+    "CannotUnsetDefault": "Cannot remove the default flag. Set another address as default instead"
+  },
+  "Media": {
+    "NotFound": "Media not found",
+    "InvalidFileType": "This file type is not allowed for the selected folder",
+    "FileTooLarge": "File size exceeds the maximum allowed limit",
+    "TooManyFiles": "Too many files in a single upload request",
+    "UploadFailed": "Failed to upload file, please try again",
+    "InvalidFolder": "The specified folder is not valid",
+    "PresignFailed": "Failed to generate upload URL, please try again",
+    "ConfirmFailed": "Upload confirmation failed — file not found in storage",
+    "Forbidden": "You do not have permission to access this media"
+  },
+  "Shop": {
+    "NotFound": "Shop not found",
+    "AlreadyExists": "You already have a registered shop",
+    "GhnCreationFailed": "Failed to register shop with shipping provider, please try again",
+    "NotSeller": "Only seller accounts can manage shops",
+    "Inactive": "This shop is currently inactive"
+  },
+  "Catalog": {
+    "BrandNotFound": "Brand not found",
+    "CategoryNotFound": "Category not found",
+    "ProductNotFound": "Product not found",
+    "CategorySelfParent": "A category cannot be its own parent",
+    "ProductSlugConflict": "A product with this slug or barcode already exists",
+    "CategoryBatchNotFound": "One or more categories were not found"
+  },
+  "Cart": {
+    "ItemNotFound": "Cart item not found",
+    "StockExceeded": "Requested quantity exceeds available stock"
+  },
+  "Order": {
+    "NotFound": "Order not found",
+    "NotCancellable": "This order cannot be cancelled in its current state",
+    "AlreadyProcessing": "This order is already being processed",
+    "CartItemsNotFound": "One or more cart items were not found",
+    "LinesRequired": "Order must contain at least one item",
+    "InvalidItem": "Order contains invalid item data",
+    "ShippingReceiverRequired": "Shipping receiver information is required",
+    "ShippingAddressNotFound": "Shipping address not found"
+  },
+  "Payment": {
+    "NotFound": "Payment not found",
+    "Forbidden": "You do not have permission to access this payment",
+    "AmountMismatch": "Payment amount does not match the pending payment",
+    "Expired": "Payment has expired",
+    "CancelledByCustomer": "Payment was cancelled by customer",
+    "UnsupportedGateway": "Payment gateway is not supported",
+    "GatewayRequestFailed": "Payment gateway request failed",
+    "GatewayNotConfigured": "Payment service is temporarily unavailable"
+  },
+  "Pos": {
+    "TabNotFound": "POS tab not found",
+    "TabAlreadyClosed": "This POS tab is already closed",
+    "TabAlreadyCheckedOut": "This POS tab has already been checked out",
+    "TabEmpty": "This POS tab has no items",
+    "CustomerRequired": "A customer is required to checkout",
+    "MultiShopNotSupported": "POS checkout cannot contain products from multiple shops"
+  },
+  "Product": {
+    "SkuNotFound": "SKU not found",
+    "SkuNotBelongToShop": "This SKU does not belong to the selected shop"
+  },
+  "Customer": {
+    "NotFound": "Customer not found"
+  },
+  "Review": {
+    "OrderNotEligible": "You can only review products from delivered orders",
+    "AlreadyExists": "You have already reviewed this product for this order",
+    "NotFound": "Review not found"
+  },
+  "AI": {
+    "ProviderNotConfigured": "AI service is not available at the moment"
+  },
+  "Banner": {
+    "NotFound": "Banner not found"
+  },
+  "Coupon": {
+    "NotFound": "Coupon not found",
+    "Invalid": "Invalid or expired coupon",
+    "MinOrderNotMet": "Minimum order amount not met",
+    "LimitReached": "Coupon usage limit reached",
+    "UserLimitReached": "You have already used this coupon",
+    "NotStarted": "Coupon is not yet active",
+    "Expired": "Coupon is expired"
+  },
+  "FeatureFlag": {
+    "NotFound": "Feature flag not found",
+    "InvalidKey": "Invalid feature flag key"
+  },
+  "HR": {
+    "AlreadyClockedIn": "You have already clocked in",
+    "NotClockedIn": "You have not clocked in yet"
+  },
+  "QR": {
+    "NotFound": "QR code not found",
+    "Expired": "QR code has expired"
+  },
+  "Conversation": {
+    "NotParticipant": "You are not a participant of this conversation"
+  },
+  "Blog": {
+    "NotFound": "Blog post not found",
+    "Forbidden": "You do not have permission to manage this blog post",
+    "NoTranslationFound": "Primary translation for the blog post not found to translate from",
+    "CategoryNotFound": "Blog category not found",
+    "TranslationFailed": "AI translation failed. Please try again later",
+    "InvalidTranslationPayload": "AI translation returned invalid content"
+  },
+  "Notification": {
+    "NotFound": "Notification not found"
+  },
+  "Observability": {
+    "ServiceNotReady": "Service is not ready to receive traffic."
+  }
+}

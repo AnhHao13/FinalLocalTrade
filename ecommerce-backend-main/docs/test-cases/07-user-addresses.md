@@ -1,0 +1,32 @@
+# Test Cases - User Addresses
+
+## Mục tiêu
+
+- Xác nhận luồng quản lý địa chỉ người dùng: danh sách, chi tiết, tạo, cập nhật, đặt mặc định, xóa mềm.
+- Xác nhận đúng các ràng buộc business: giới hạn số lượng, địa chỉ mặc định duy nhất, ownership và validation.
+
+## Danh sách test case
+
+| ID       | Test Case Description                               | Require                                               | Pre-Condition                               | Data Test Case                                  | Test Case Procedure | Expected Output                                                             |
+| -------- | --------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------- |
+| UADDR-01 | Lấy danh sách địa chỉ thành công                    | `GET /profile/addresses` trả danh sách theo user hiện tại | User đã đăng nhập, có dữ liệu địa chỉ       | Không có                                        | 1) Gọi API danh sách                         | HTTP `200`; chỉ trả địa chỉ của user hiện tại; không trả bản ghi đã xóa mềm |
+| UADDR-02 | Danh sách địa chỉ rỗng                              | Trả mảng rỗng nếu chưa có địa chỉ                         | User đã đăng nhập, chưa có địa chỉ          | Không có                                        | 1) Gọi API danh sách                         | HTTP `200`; `data=[]`                                                       |
+| UADDR-03 | Lấy chi tiết địa chỉ thành công                     | `GET /profile/addresses/:id` trả đúng ownership           | Address thuộc user hiện tại                 | `id` hợp lệ                                     | 1) Gọi API chi tiết                          | HTTP `200`; trả đầy đủ field địa chỉ                                        |
+| UADDR-04 | Lấy chi tiết thất bại do không tồn tại/không sở hữu | Không được lộ dữ liệu user khác                           | Address không tồn tại hoặc thuộc user khác  | `id` không hợp lệ với user hiện tại             | 1) Gọi API chi tiết                          | HTTP `404`; `errorCode = ADDR_NOT_FOUND`                                    |
+| UADDR-05 | Tạo địa chỉ đầu tiên tự động mặc định               | Địa chỉ đầu tiên phải thành mặc định                      | User chưa có địa chỉ                        | Body tạo hợp lệ, không gửi `isDefault`          | 1) Gọi API tạo địa chỉ                       | HTTP `201`; `isDefault=true`; default fields được set theo policy           |
+| UADDR-06 | Tạo địa chỉ mới không ảnh hưởng mặc định cũ         | Chỉ 1 địa chỉ mặc định tại mọi thời điểm                  | User đã có 1 địa chỉ mặc định               | Body tạo hợp lệ với `isDefault=false`/không gửi | 1) Gọi API tạo địa chỉ 2) kiểm tra danh sách | HTTP `201`; địa chỉ mới `isDefault=false`; địa chỉ mặc định cũ giữ nguyên   |
+| UADDR-07 | Tạo địa chỉ với `isDefault=true` sẽ thay mặc định   | Thay thế mặc định theo transaction                        | User đã có địa chỉ mặc định khác            | Body tạo hợp lệ với `isDefault=true`            | 1) Gọi API tạo 2) kiểm tra danh sách         | HTTP `201`; địa chỉ mới `isDefault=true`; mặc định cũ chuyển `false`        |
+| UADDR-08 | Tạo địa chỉ thất bại do vượt giới hạn               | Giới hạn số lượng địa chỉ/user                            | User đã đạt max địa chỉ theo policy         | Body tạo hợp lệ                                 | 1) Gọi API tạo                               | HTTP `422`; `errorCode = ADDR_LIMIT_REACHED`                                |
+| UADDR-09 | Tạo/cập nhật thất bại do validation                 | Bắt buộc field và strict schema                           | User đã đăng nhập                           | Body thiếu field bắt buộc hoặc có field lạ      | 1) Gọi API tạo/cập nhật                      | HTTP `422`; trả lỗi validation chi tiết                                     |
+| UADDR-10 | Cập nhật địa chỉ thành công                         | `PATCH /profile/addresses/:id` partial update hợp lệ      | Address thuộc user hiện tại                 | Body patch hợp lệ (recipientName/note/type...)  | 1) Gọi API cập nhật 2) kiểm tra DB           | HTTP `200`; chỉ field gửi lên được cập nhật                                 |
+| UADDR-11 | Cập nhật thất bại khi unset địa chỉ mặc định        | Không cho bỏ mặc định trực tiếp nếu vi phạm policy        | Address hiện tại đang mặc định              | Body `{ isDefault: false }`                     | 1) Gọi API cập nhật                          | HTTP `422`; `errorCode = ADDR_CANNOT_UNSET_DEFAULT`                         |
+| UADDR-12 | Đặt địa chỉ mặc định thành công                     | `PUT /profile/addresses/:id/default` đổi mặc định         | User có >=2 địa chỉ                         | `id` địa chỉ không mặc định                     | 1) Gọi API set default 2) kiểm tra danh sách | HTTP `200`; chỉ 1 địa chỉ có `isDefault=true`                               |
+| UADDR-13 | Đặt mặc định idempotent khi đã mặc định             | Gọi lại không làm sai state                               | Address đích đã là mặc định                 | `id` mặc định hiện tại                          | 1) Gọi API set default                       | HTTP `200`; state không đổi                                                 |
+| UADDR-14 | Xóa địa chỉ không mặc định thành công               | `DELETE /profile/addresses/:id` xóa mềm hợp lệ            | Address thuộc user hiện tại, không mặc định | `id` hợp lệ                                     | 1) Gọi API xóa 2) kiểm tra danh sách         | HTTP `200`; bản ghi không còn trong list; soft-delete thành công            |
+| UADDR-15 | Xóa địa chỉ mặc định bị chặn theo policy            | Không cho xóa mặc định nếu policy cấm                     | Address đích là mặc định                    | `id` mặc định                                   | 1) Gọi API xóa                               | HTTP `422`; `errorCode = ADDR_CANNOT_DELETE_DEFAULT`                        |
+
+## Ghi chú thực thi
+
+- Kiểm tra response envelope chuẩn và i18n key.
+- Xác nhận cache invalidation sau các mutation (`create/update/set-default/delete`).
+- Ưu tiên test ownership để đảm bảo không truy cập được địa chỉ của user khác.

@@ -1,0 +1,232 @@
+{
+  "Auth": {
+    "InvalidCredentials": "Email hoặc mật khẩu không đúng",
+    "RefreshTokenRevoked": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại",
+    "AccountDisabled": "Tài khoản của bạn đã bị vô hiệu hóa",
+    "AccountLockedOut": "Tài khoản tạm thời bị khóa do đăng nhập sai quá nhiều lần. Vui lòng thử lại sau.",
+    "ForbiddenResource": "Bạn không có quyền truy cập tài nguyên này",
+    "EmailAlreadyExists": "Email đã được sử dụng",
+    "InvalidOtp": "Mã xác thực không hợp lệ hoặc đã hết hạn",
+    "OtpExpired": "Mã xác thực đã hết hạn",
+    "OtpAlreadyUsed": "Mã xác thực này đã được sử dụng",
+    "EmailSendFailed": "Gửi email thất bại, vui lòng thử lại",
+    "GoogleAuthFailed": "Xác thực Google thất bại",
+    "GoogleAuthUnavailable": "Đăng nhập Google hiện tạm thời không khả dụng",
+    "FacebookAuthFailed": "Xác thực Facebook thất bại",
+    "FacebookAuthUnavailable": "Đăng nhập Facebook hiện tạm thời không khả dụng",
+    "PhoneNotFound": "Không tìm thấy tài khoản liên kết với số điện thoại này",
+    "SmsSendFailed": "Gửi mã xác thực SMS thất bại, vui lòng thử lại",
+    "SocialAccountAlreadyLinked": "Tài khoản mạng xã hội này đã được liên kết với người dùng khác",
+    "PhoneAlreadyLinked": "Số điện thoại này đã được liên kết với tài khoản khác",
+    "TotpAlreadyEnabled": "Xác thực hai yếu tố đã được bật",
+    "TotpNotEnabled": "Xác thực hai yếu tố chưa được bật",
+    "TwoFactorCodeRequired": "Vui lòng nhập mã TOTP hoặc mã dự phòng",
+    "InvalidTotp": "Mã TOTP không hợp lệ",
+    "AccessTokenMissing": "Thiếu access token.",
+    "InvalidAccessToken": "Access token không hợp lệ hoặc đã hết hạn.",
+    "InvalidApiKey": "API key không hợp lệ.",
+    "AuthenticationFailed": "Xác thực thất bại.",
+    "NoValidAuthentication": "Không có thông tin xác thực hợp lệ.",
+    "UnsupportedAuthMethod": "Phương thức xác thực không được hỗ trợ",
+    "ClientRoleNotFound": "Role Client chưa được cấu hình"
+  },
+  "General": {
+    "BadRequest": "Yêu cầu không hợp lệ",
+    "NotFound": "Không tìm thấy tài nguyên",
+    "Forbidden": "Truy cập bị từ chối",
+    "Unauthorized": "Vui lòng đăng nhập để tiếp tục",
+    "InternalError": "Đã xảy ra lỗi, vui lòng thử lại sau",
+    "RateLimitExceeded": "Quá nhiều yêu cầu, vui lòng thử lại sau",
+    "TooManyRequest": "Quá nhiều yêu cầu, vui lòng thử lại sau"
+  },
+  "Validation": {
+    "Failed": "Vui lòng kiểm tra lại thông tin",
+    "Invalid": "Giá trị không hợp lệ",
+    "InvalidType": "Yêu cầu {{expected}}, nhận được {{received}}",
+    "InvalidLiteral": "Giá trị không hợp lệ, yêu cầu {{expected}}",
+    "Custom": "Dữ liệu không hợp lệ",
+    "InvalidUnion": "Dữ liệu không hợp lệ",
+    "InvalidUnionDiscriminator": "Giá trị phân biệt không hợp lệ",
+    "InvalidEnum": "Lựa chọn không hợp lệ, chọn một trong: {{options}}",
+    "UnrecognizedKeys": "Có trường không được nhận dạng",
+    "InvalidArguments": "Tham số không hợp lệ",
+    "InvalidReturnType": "Kiểu trả về không hợp lệ",
+    "InvalidDate": "Ngày không hợp lệ",
+    "InvalidString": "Định dạng {{validation}} không hợp lệ",
+    "TooSmall": "Phải có ít nhất {{min}} ký tự",
+    "TooBig": "Tối đa {{max}} ký tự",
+    "InvalidIntersection": "Kiểu intersection không hợp lệ",
+    "NotMultipleOf": "Phải là bội số của {{multipleOf}}",
+    "NotFinite": "Phải là số hữu hạn",
+    "Required": "Trường này là bắt buộc",
+    "InvalidEmail": "Địa chỉ email không hợp lệ",
+    "InvalidFormat": "Định dạng không hợp lệ",
+    "PasswordTooWeak": "Mật khẩu phải chứa chữ hoa, chữ thường, số và ký tự đặc biệt",
+    "PasswordMismatch": "Mật khẩu không khớp",
+    "OnlyOne2FACodeAllowed": "Chỉ nhập mã TOTP hoặc mã dự phòng, không nhập cả hai",
+    "AtLeastOne2FACodeRequired": "Vui lòng nhập mã TOTP hoặc mã dự phòng",
+    "InvalidPhone": "Số điện thoại không hợp lệ"
+  },
+  "Role": {
+    "NotFound": "Không tìm thấy vai trò",
+    "AlreadyExists": "Vai trò với tên này đã tồn tại",
+    "IsBaseRole": "Không thể thay đổi vai trò hệ thống cơ bản",
+    "Inactive": "Vai trò này hiện đang bị vô hiệu hóa",
+    "HasUsers": "Không thể xóa vai trò đang có người dùng",
+    "PermissionNotFound": "Một hoặc nhiều quyền không tìm thấy"
+  },
+  "User": {
+    "NotFound": "Không tìm thấy người dùng",
+    "AlreadyExists": "Người dùng với email này đã tồn tại",
+    "Blocked": "Tài khoản người dùng này đã bị chặn",
+    "CannotDeleteSelf": "Bạn không thể xóa tài khoản của chính mình",
+    "CannotUpdateSelfRole": "Bạn không thể thay đổi vai trò của chính mình",
+    "InvalidRole": "Vai trò không tồn tại hoặc đã bị vô hiệu hóa",
+    "CannotModifyAdmin": "Bạn không thể chỉnh sửa hoặc xóa tài khoản admin",
+    "CannotAssignAdminRole": "Bạn không thể gán vai trò admin cho người dùng",
+    "PhoneAlreadyExists": "Số điện thoại này đã được sử dụng"
+  },
+  "Profile": {
+    "NotFound": "Không tìm thấy hồ sơ",
+    "IncorrectPassword": "Mật khẩu hiện tại không đúng",
+    "SamePassword": "Mật khẩu mới phải khác mật khẩu hiện tại",
+    "InvalidLanguage": "Ngôn ngữ ưu tiên không tồn tại",
+    "DeviceNotFound": "Không tìm thấy thiết bị hoặc thiết bị không thuộc tài khoản của bạn",
+    "LinkedAccountNotFound": "Không tìm thấy tài khoản liên kết",
+    "CannotUnlinkLastAuth": "Không thể hủy liên kết phương thức xác thực cuối cùng. Hãy liên kết phương thức khác trước",
+    "PhoneAlreadyInUse": "Số điện thoại này đã được liên kết với tài khoản khác",
+    "EmailAlreadyInUse": "Email này đã được liên kết với tài khoản khác",
+    "OtpSendFailed": "Gửi mã xác thực thất bại, vui lòng thử lại",
+    "InvalidOtp": "Mã xác thực không hợp lệ hoặc đã hết hạn",
+    "SamePhone": "Số điện thoại mới trùng với số hiện tại",
+    "SameEmail": "Email mới trùng với email hiện tại"
+  },
+  "Permission": {
+    "NotFound": "Không tìm thấy quyền",
+    "AlreadyExists": "Quyền này đã tồn tại"
+  },
+  "Language": {
+    "NotFound": "Không tìm thấy ngôn ngữ",
+    "AlreadyExists": "Ngôn ngữ này đã tồn tại"
+  },
+  "UserAddress": {
+    "NotFound": "Địa chỉ không tồn tại",
+    "LimitReached": "Bạn chỉ có thể lưu tối đa 10 địa chỉ",
+    "CannotDeleteDefault": "Không thể xóa địa chỉ mặc định. Vui lòng đặt địa chỉ khác làm mặc định trước",
+    "CannotUnsetDefault": "Không thể bỏ cờ mặc định. Vui lòng đặt địa chỉ khác làm mặc định thay thế"
+  },
+  "Media": {
+    "NotFound": "Không tìm thấy media",
+    "InvalidFileType": "Loại tệp này không được phép cho thư mục đã chọn",
+    "FileTooLarge": "Kích thước tệp vượt quá giới hạn cho phép",
+    "TooManyFiles": "Quá nhiều tệp trong một yêu cầu tải lên",
+    "UploadFailed": "Tải tệp lên thất bại, vui lòng thử lại",
+    "InvalidFolder": "Thư mục không hợp lệ",
+    "PresignFailed": "Không thể tạo URL tải lên, vui lòng thử lại",
+    "ConfirmFailed": "Xác nhận tải lên thất bại — không tìm thấy tệp trong bộ nhớ",
+    "Forbidden": "Bạn không có quyền truy cập media này"
+  },
+  "Shop": {
+    "NotFound": "Không tìm thấy cửa hàng",
+    "AlreadyExists": "Bạn đã đăng ký cửa hàng rồi",
+    "GhnCreationFailed": "Không thể đăng ký cửa hàng với đơn vị vận chuyển, vui lòng thử lại",
+    "NotSeller": "Chỉ tài khoản người bán mới có thể quản lý cửa hàng",
+    "Inactive": "Cửa hàng này hiện đang ngừng hoạt động"
+  },
+  "Catalog": {
+    "BrandNotFound": "Không tìm thấy thương hiệu",
+    "CategoryNotFound": "Không tìm thấy danh mục",
+    "ProductNotFound": "Không tìm thấy sản phẩm",
+    "CategorySelfParent": "Danh mục không thể là cha của chính nó",
+    "ProductSlugConflict": "Slug hoặc mã vạch sản phẩm đã tồn tại",
+    "CategoryBatchNotFound": "Một hoặc nhiều danh mục không tìm thấy"
+  },
+  "Cart": {
+    "ItemNotFound": "Không tìm thấy sản phẩm trong giỏ hàng",
+    "StockExceeded": "Số lượng yêu cầu vượt quá tồn kho"
+  },
+  "Order": {
+    "NotFound": "Không tìm thấy đơn hàng",
+    "NotCancellable": "Không thể hủy đơn hàng ở trạng thái hiện tại",
+    "AlreadyProcessing": "Đơn hàng đang được xử lý",
+    "CartItemsNotFound": "Một hoặc nhiều sản phẩm trong giỏ hàng không tìm thấy",
+    "LinesRequired": "Đơn hàng phải có ít nhất một sản phẩm",
+    "InvalidItem": "Đơn hàng chứa dữ liệu sản phẩm không hợp lệ",
+    "ShippingReceiverRequired": "Thông tin người nhận hàng là bắt buộc",
+    "ShippingAddressNotFound": "Không tìm thấy địa chỉ giao hàng"
+  },
+  "Payment": {
+    "NotFound": "Không tìm thấy thanh toán",
+    "Forbidden": "Bạn không có quyền truy cập thanh toán này",
+    "AmountMismatch": "Số tiền thanh toán không khớp với khoản thanh toán đang chờ",
+    "Expired": "Thanh toán đã hết hạn",
+    "CancelledByCustomer": "Thanh toán đã bị hủy bởi khách hàng",
+    "UnsupportedGateway": "Cổng thanh toán không được hỗ trợ",
+    "GatewayRequestFailed": "Yêu cầu đến cổng thanh toán thất bại",
+    "GatewayNotConfigured": "Dịch vụ thanh toán hiện tạm thời không khả dụng"
+  },
+  "Pos": {
+    "TabNotFound": "Không tìm thấy tab POS",
+    "TabAlreadyClosed": "Tab POS này đã được đóng",
+    "TabAlreadyCheckedOut": "Tab POS này đã được thanh toán",
+    "TabEmpty": "Tab POS này không có sản phẩm nào",
+    "CustomerRequired": "Cần có khách hàng để thanh toán",
+    "MultiShopNotSupported": "Thanh toán POS không thể chứa sản phẩm từ nhiều cửa hàng"
+  },
+  "Product": {
+    "SkuNotFound": "Không tìm thấy SKU",
+    "SkuNotBelongToShop": "SKU này không thuộc cửa hàng đã chọn"
+  },
+  "Customer": {
+    "NotFound": "Không tìm thấy khách hàng"
+  },
+  "Review": {
+    "OrderNotEligible": "Bạn chỉ có thể đánh giá sản phẩm từ đơn hàng đã giao",
+    "AlreadyExists": "Bạn đã đánh giá sản phẩm này cho đơn hàng này rồi",
+    "NotFound": "Không tìm thấy đánh giá"
+  },
+  "AI": {
+    "ProviderNotConfigured": "Dịch vụ AI hiện không khả dụng"
+  },
+  "Banner": {
+    "NotFound": "Không tìm thấy banner"
+  },
+  "Coupon": {
+    "NotFound": "Không tìm thấy mã giảm giá",
+    "Invalid": "Mã giảm giá không hợp lệ hoặc đã hết hạn",
+    "MinOrderNotMet": "Chưa đạt giá trị đơn hàng tối thiểu",
+    "LimitReached": "Đã hết lượt sử dụng mã giảm giá",
+    "UserLimitReached": "Bạn đã sử dụng mã này rồi",
+    "NotStarted": "Mã giảm giá chưa hoạt động.",
+    "Expired": "Mã giảm giá đã hết hạn."
+  },
+  "FeatureFlag": {
+    "NotFound": "Không tìm thấy feature flag",
+    "InvalidKey": "Khóa feature flag không hợp lệ."
+  },
+  "HR": {
+    "AlreadyClockedIn": "Bạn đã chấm công vào rồi",
+    "NotClockedIn": "Bạn chưa chấm công vào"
+  },
+  "QR": {
+    "NotFound": "Không tìm thấy mã QR",
+    "Expired": "Mã QR đã hết hạn"
+  },
+  "Conversation": {
+    "NotParticipant": "Bạn không phải là thành viên của cuộc trò chuyện này"
+  },
+  "Blog": {
+    "NotFound": "Không tìm thấy bài viết",
+    "Forbidden": "Bạn không có quyền quản lý bài viết này",
+    "NoTranslationFound": "Không tìm thấy bản dịch chính để lấy làm nguồn dịch.",
+    "CategoryNotFound": "Không tìm thấy danh mục blog.",
+    "TranslationFailed": "Dịch bằng AI thất bại, vui lòng thử lại sau.",
+    "InvalidTranslationPayload": "Nội dung dịch AI trả về không hợp lệ."
+  },
+  "Notification": {
+    "NotFound": "Không tìm thấy thông báo."
+  },
+  "Observability": {
+    "ServiceNotReady": "Dịch vụ chưa sẵn sàng để nhận lưu lượng."
+  }
+}

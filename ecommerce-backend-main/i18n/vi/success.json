@@ -1,0 +1,151 @@
+{
+  "Auth": {
+    "OtpSent": "Đã gửi mã xác thực thành công",
+    "LoginSuccess": "Đăng nhập thành công",
+    "LogoutSuccess": "Đăng xuất thành công",
+    "RegisterSuccess": "Đăng ký thành công",
+    "RefreshTokenSuccess": "Làm mới phiên thành công",
+    "GoogleLoginSuccess": "Đăng nhập Google thành công",
+    "FacebookLoginSuccess": "Đăng nhập Facebook thành công",
+    "PhoneOtpSent": "Đã gửi mã xác thực SMS thành công",
+    "PhoneLoginSuccess": "Đăng nhập bằng số điện thoại thành công",
+    "PasswordResetSuccess": "Đặt lại mật khẩu thành công",
+    "PasswordChangedSuccess": "Đổi mật khẩu thành công",
+    "TwoFactorDisabledSuccess": "Đã tắt xác thực hai yếu tố thành công",
+    "TwoFactorSetupSuccess": "Đã khởi tạo xác thực hai yếu tố",
+    "TwoFactorConfirmedSuccess": "Đã bật xác thực hai yếu tố thành công"
+  },
+  "General": {
+    "Ok": "Thành công",
+    "Created": "Tạo thành công",
+    "Updated": "Cập nhật thành công",
+    "Deleted": "Xóa thành công",
+    "NoContent": "Thao tác hoàn tất"
+  },
+  "Role": {
+    "CreateSuccess": "Tạo vai trò thành công",
+    "UpdateSuccess": "Cập nhật vai trò thành công",
+    "DeleteSuccess": "Xóa vai trò thành công",
+    "PermissionsUpdated": "Cập nhật quyền vai trò thành công"
+  },
+  "User": {
+    "CreateSuccess": "Tạo người dùng thành công",
+    "QuickCreateSuccess": "Tạo khách hàng thành công",
+    "UpdateSuccess": "Cập nhật người dùng thành công",
+    "DeleteSuccess": "Xóa người dùng thành công"
+  },
+  "Profile": {
+    "UpdateSuccess": "Cập nhật hồ sơ thành công",
+    "PasswordChanged": "Đổi mật khẩu thành công",
+    "DeviceRevoked": "Thiết bị đã được đăng xuất",
+    "AllDevicesRevoked": "Tất cả thiết bị đã được đăng xuất",
+    "AccountUnlinked": "Hủy liên kết tài khoản thành công",
+    "PhoneOtpSent": "Đã gửi mã xác thực đến số điện thoại của bạn",
+    "PhoneChanged": "Cập nhật số điện thoại thành công",
+    "EmailOtpSent": "Đã gửi mã xác thực đến email của bạn",
+    "EmailChanged": "Cập nhật email thành công"
+  },
+  "Permission": {
+    "CreateSuccess": "Tạo quyền thành công",
+    "UpdateSuccess": "Cập nhật quyền thành công",
+    "DeleteSuccess": "Xóa quyền thành công"
+  },
+  "Language": {
+    "CreateSuccess": "Tạo ngôn ngữ thành công",
+    "UpdateSuccess": "Cập nhật ngôn ngữ thành công",
+    "DeleteSuccess": "Xóa ngôn ngữ thành công"
+  },
+  "UserAddress": {
+    "CreateSuccess": "Thêm địa chỉ thành công",
+    "UpdateSuccess": "Cập nhật địa chỉ thành công",
+    "DeleteSuccess": "Xóa địa chỉ thành công",
+    "SetDefaultSuccess": "Cập nhật địa chỉ mặc định thành công"
+  },
+  "Media": {
+    "UploadSuccess": "Tải tệp lên thành công",
+    "DeleteSuccess": "Xóa tệp thành công",
+    "PresignSuccess": "Tạo URL tải lên thành công",
+    "ConfirmSuccess": "Xác nhận tải lên thành công"
+  },
+  "Shop": {
+    "RegisterSuccess": "Đăng ký cửa hàng thành công",
+    "UpdateSuccess": "Cập nhật cửa hàng thành công",
+    "GetSuccess": "Lấy thông tin cửa hàng thành công"
+  },
+  "Catalog": {
+    "BrandCreated": "Tạo thương hiệu thành công",
+    "BrandUpdated": "Cập nhật thương hiệu thành công",
+    "BrandDeleted": "Xóa thương hiệu thành công",
+    "CategoryCreated": "Tạo danh mục thành công",
+    "CategoryUpdated": "Cập nhật danh mục thành công",
+    "CategoryDeleted": "Xóa danh mục thành công",
+    "ProductCreated": "Tạo sản phẩm thành công",
+    "ProductUpdated": "Cập nhật sản phẩm thành công",
+    "ProductPublished": "Đăng bán sản phẩm thành công",
+    "ProductUnpublished": "Gỡ đăng bán sản phẩm thành công",
+    "ProductDeleted": "Xóa sản phẩm thành công"
+  },
+  "Cart": {
+    "ItemAdded": "Đã thêm sản phẩm vào giỏ hàng",
+    "ItemUpdated": "Đã cập nhật sản phẩm trong giỏ hàng",
+    "ItemRemoved": "Đã xóa sản phẩm khỏi giỏ hàng"
+  },
+  "Order": {
+    "Created": "Đặt hàng thành công",
+    "Cancelled": "Hủy đơn hàng thành công"
+  },
+  "Pos": {
+    "TabCreated": "Tạo tab POS thành công",
+    "ItemUpserted": "Đã thêm/cập nhật sản phẩm trên tab",
+    "ItemRemoved": "Đã xóa sản phẩm khỏi tab",
+    "CheckedOut": "Thanh toán tab thành công"
+  },
+  "Review": {
+    "Created": "Gửi đánh giá thành công",
+    "Updated": "Cập nhật đánh giá thành công"
+  },
+  "AI": {
+    "RecommendationsReady": "Đã tạo gợi ý sản phẩm",
+    "ContentGenerated": "Tạo nội dung thành công",
+    "ContentTranslated": "Dịch nội dung thành công",
+    "VariantsExtracted": "Đã trích xuất biến thể từ hình ảnh"
+  },
+  "Banner": {
+    "Created": "Tạo banner thành công",
+    "Updated": "Cập nhật banner thành công",
+    "Deleted": "Xóa banner thành công"
+  },
+  "Coupon": {
+    "Valid": "Áp dụng mã giảm giá thành công",
+    "Created": "Tạo mã giảm giá thành công",
+    "Updated": "Cập nhật mã giảm giá thành công",
+    "Deleted": "Xóa mã giảm giá thành công"
+  },
+  "FeatureFlag": {
+    "Updated": "Cập nhật feature flag thành công"
+  },
+  "HR": {
+    "ClockedIn": "Chấm công vào thành công",
+    "ClockedOut": "Chấm công ra thành công",
+    "ShiftCreated": "Tạo ca làm việc thành công"
+  },
+  "QR": {
+    "Generated": "Tạo mã QR thành công",
+    "Deactivated": "Vô hiệu hóa mã QR thành công"
+  },
+  "Conversation": {
+    "Created": "Tạo cuộc trò chuyện thành công"
+  },
+  "Notification": {
+    "Read": "Đã đánh dấu thông báo là đã đọc",
+    "AllRead": "Đã đánh dấu tất cả thông báo là đã đọc",
+    "Deleted": "Xóa thông báo thành công"
+  },
+  "Blog": {
+    "Created": "Tạo bài viết thành công",
+    "Updated": "Cập nhật bài viết thành công",
+    "Published": "Đăng bài viết thành công",
+    "Deleted": "Xóa bài viết thành công",
+    "Translated": "Dịch bài viết thành công"
+  }
+}

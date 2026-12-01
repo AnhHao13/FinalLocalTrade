@@ -1,0 +1,42 @@
+services:
+  api:
+    image: ${APP_IMAGE:?APP_IMAGE is required}
+    container_name: ecommerce_api
+    restart: unless-stopped
+    env_file:
+      - .env.runtime
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+    expose:
+      - '3000'
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "require('node:http').get('http://127.0.0.1:3000/api/health', (res) => process.exit(res.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 45s
+      retries: 3
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: ecommerce_nginx
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NGINX_SERVER_NAME: ${NGINX_SERVER_NAME:?NGINX_SERVER_NAME is required}
+      NGINX_UPSTREAM: api:3000
+    volumes:
+      - ./infra/nginx/nginx.server.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./deploy/aws/ec2/certs:/etc/nginx/certs:ro
+    ports:
+      - '80:80'
+      - '443:443'

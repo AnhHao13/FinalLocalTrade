@@ -1,0 +1,71 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    container_name: ecommerce_api_local
+    env_file:
+      - .env.local
+    environment:
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: 'true'
+      DATABASE_URL: postgresql://ecom_user:123123%40Admin@postgres:5432/template_db?schema=public
+      REDIS_URL: redis://redis:6379
+    command: sh -c "CI=true pnpm install --frozen-lockfile && pnpm prisma migrate deploy && pnpm prisma generate && pnpm start:dev"
+    ports:
+      - '3001:3000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - local_network
+    volumes:
+      - .:/app
+      - api_node_modules:/app/node_modules
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: postgres_local
+    environment:
+      POSTGRES_USER: ecom_user
+      POSTGRES_PASSWORD: 123123@Admin
+      POSTGRES_DB: template_db
+    ports:
+      - '5432:5432'
+    networks:
+      - local_network
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ecom_user -d template_db']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_local
+    ports:
+      - '6379:6379'
+    networks:
+      - local_network
+    volumes:
+      - redis_dev_data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  local_network:
+    driver: bridge
+    name: local_network
+
+volumes:
+  api_node_modules:
+  postgres_dev_data:
+  redis_dev_data:

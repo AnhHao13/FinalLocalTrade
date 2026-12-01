@@ -1,0 +1,16 @@
+packages:
+  - .
+
+ignoredBuiltDependencies:
+  - '@nestjs/core'
+  - '@prisma/engines'
+  - '@scarf/scarf'
+  - bcrypt
+  - esbuild
+  - msgpackr-extract
+  - prisma
+  - sharp
+  - unrs-resolver
+
+patchedDependencies:
+  nestjs-zod@5.1.1: patches/nestjs-zod@5.1.1.patch
