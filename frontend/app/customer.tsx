@@ -15,6 +15,7 @@ import {
   type Tokens,
 } from './api-client';
 import { pageOf, Pager } from './table-tools';
+import { toast } from './toast';
 
 function useAction() {
   const [message, setMessage] = useState('');
@@ -806,6 +807,7 @@ export function Cart({
 }
 
 type Instructions = {
+  bankCode?: string;
   qrCodeUrl: string;
   transferContent: string;
   accountName: string;
@@ -938,26 +940,13 @@ export function Orders({
           {detail.error}
         </p>
       )}
-      {detail.data?.instructions && (
-        <article className="panel form-stack">
-          <h2>SePay</h2>
-          <img
-            className="payment-qr"
-            src={detail.data.instructions.qrCodeUrl}
-            alt="VietQR"
-          />
-          <p>
-            {detail.data.instructions.accountName} ·{' '}
-            {detail.data.instructions.accountNumber}
-          </p>
-          <p>
-            {money(detail.data.instructions.amount)} ·{' '}
-            <code>{detail.data.instructions.transferContent}</code>
-          </p>
-          <button className="secondary" onClick={() => revise(version + 1)}>
-            {t('Kiểm tra thanh toán', 'Check payment')}
-          </button>
-        </article>
+      {selected && detail.data?.instructions && (
+        <PaymentPanel
+          lang={lang}
+          info={detail.data.instructions}
+          onCheck={() => revise(version + 1)}
+          onClose={() => select(undefined)}
+        />
       )}
       {review && (
         <form
@@ -1117,5 +1106,115 @@ export function Chat({
         </p>
       )}
     </>
+  );
+}
+
+function PaymentPanel({
+  lang,
+  info,
+  onCheck,
+  onClose,
+}: {
+  lang: Language;
+  info: Instructions;
+  onCheck: () => void;
+  onClose: () => void;
+}) {
+  const t = (vi: string, en: string) => translate(lang, vi, en);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  const copy = (value: string) =>
+    void navigator.clipboard
+      .writeText(value)
+      .then(() => toast(t('Đã sao chép.', 'Copied.')))
+      .catch(() => toast(t('Không sao chép được.', 'Copy failed.'), 'error'));
+  const rows: { label: string; value: string; copy?: boolean }[] = [
+    { label: t('Ngân hàng', 'Bank'), value: info.bankCode ?? '' },
+    { label: t('Chủ tài khoản', 'Account name'), value: info.accountName },
+    {
+      label: t('Số tài khoản', 'Account number'),
+      value: info.accountNumber,
+      copy: true,
+    },
+    { label: t('Số tiền', 'Amount'), value: money(info.amount) },
+  ];
+  return (
+    <div className="overlay" onClick={onClose}>
+      <section
+        className="dialog payment-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="payment-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button
+          className="close flat"
+          onClick={onClose}
+          aria-label={t('Đóng', 'Close')}
+        >
+          ×
+        </button>
+        <header>
+          <h2 id="payment-title">
+            {t('Quét mã để thanh toán', 'Scan to pay')}
+          </h2>
+          <p>
+            {t(
+              'Mở ứng dụng ngân hàng, quét mã VietQR bên dưới. Đơn hàng tự xác nhận sau khi SePay nhận được tiền.',
+              'Open your banking app and scan the VietQR code. The order is confirmed once SePay receives the transfer.',
+            )}
+          </p>
+        </header>
+        <img className="payment-qr" src={info.qrCodeUrl} alt="VietQR" />
+        <dl className="payment-info">
+          {rows
+            .filter((row) => row.value)
+            .map((row) => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>
+                  {row.value}
+                  {row.copy && (
+                    <button
+                      type="button"
+                      className="flat"
+                      onClick={() => copy(row.value)}
+                    >
+                      {t('Sao chép', 'Copy')}
+                    </button>
+                  )}
+                </dd>
+              </div>
+            ))}
+          <div className="payment-note">
+            <dt>{t('Nội dung chuyển khoản', 'Transfer note')}</dt>
+            <dd>
+              <code>{info.transferContent}</code>
+              <button
+                type="button"
+                className="flat"
+                onClick={() => copy(info.transferContent)}
+              >
+                {t('Sao chép', 'Copy')}
+              </button>
+            </dd>
+          </div>
+        </dl>
+        <p className="payment-hint">
+          {t(
+            'Giữ đúng nội dung chuyển khoản để hệ thống nhận diện đơn hàng.',
+            'Keep the transfer note unchanged so the order can be matched.',
+          )}
+        </p>
+        <button className="button" onClick={onCheck}>
+          {t('Tôi đã chuyển khoản, kiểm tra', 'I have paid, check now')}
+        </button>
+      </section>
+    </div>
   );
 }

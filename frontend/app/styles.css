@@ -991,8 +991,77 @@ textarea {
   min-height: 0;
   margin: 0;
 }
+.dialog.payment-panel {
+  width: min(100%, 580px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.payment-panel header h2 {
+  margin: 0 0 6px;
+  padding-inline: 36px;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+}
+.payment-panel header p,
+.payment-hint {
+  margin: 0;
+  color: var(--quiet);
+}
 .payment-qr {
-  width: min(260px, 100%);
+  width: min(270px, 100%);
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--card);
+}
+.payment-info {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  text-align: left;
+}
+.payment-info > div {
+  padding: 10px 14px;
+  background: var(--market-soft);
+  border-radius: var(--card);
+}
+.payment-info dt {
+  font-size: 0.85rem;
+  color: var(--quiet);
+}
+.payment-info dd {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.payment-info dd button {
+  min-height: 0;
+  padding: 0 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--market-green);
+}
+.payment-info .payment-note {
+  grid-column: 1 / -1;
+  background: var(--market-mint);
+}
+.payment-info .payment-note code {
+  font-size: 1.05rem;
+}
+.payment-panel > .button {
+  width: 100%;
+}
+@media (max-width: 560px) {
+  .payment-info {
+    grid-template-columns: 1fr;
+  }
 }
 .tabs {
   display: flex;
