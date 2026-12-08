@@ -1,0 +1,1071 @@
+{
+  "shops": {
+    "cho-que": {
+      "email": "seller@localtrade.example",
+      "name": "Chợ quê LocalTrade",
+      "province": "Đồng Tháp"
+    },
+    "tay-nguyen": {
+      "email": "seller.taynguyen@localtrade.example",
+      "name": "Nông sản Tây Nguyên",
+      "province": "Đắk Lắk"
+    },
+    "bac-bo": {
+      "email": "seller.bacbo@localtrade.example",
+      "name": "Quà quê Bắc Bộ",
+      "province": "Hưng Yên"
+    },
+    "mien-trung": {
+      "email": "seller.mientrung@localtrade.example",
+      "name": "Đặc sản Miền Trung",
+      "province": "Khánh Hòa"
+    }
+  },
+  "categories": [
+    {
+      "name": "Trà và thảo mộc",
+      "color": "#5f8f3e"
+    },
+    {
+      "name": "Cà phê",
+      "color": "#6b4226"
+    },
+    {
+      "name": "Mứt và đồ ngọt",
+      "color": "#c2455b"
+    },
+    {
+      "name": "Gạo và nông sản",
+      "color": "#b98a2e"
+    },
+    {
+      "name": "Mật ong và yến",
+      "color": "#d99a1e"
+    },
+    {
+      "name": "Nước mắm và gia vị",
+      "color": "#a8452b"
+    },
+    {
+      "name": "Hạt và trái cây sấy",
+      "color": "#8a6a2f"
+    }
+  ],
+  "products": [
+    {
+      "code": "lotus-tea",
+      "image": "/products/lotus-tea.jpg",
+      "pack": "box",
+      "name": "Trà sen Tháp Mười",
+      "category": "Trà và thảo mộc",
+      "province": "Đồng Tháp",
+      "shop": "cho-que",
+      "producer": "Cơ sở trà sen Hương Đồng",
+      "stars": 4,
+      "intro": "Trà xanh Thái Nguyên được ướp cùng gạo sen lấy từ đầm sen Tháp Mười vào sáng sớm. Nước trà vàng sáng, hương sen thanh và hậu ngọt kéo dài, hợp để tiếp khách hoặc làm quà biếu.",
+      "ingredients": "Trà xanh búp (85%), gạo sen tươi (15%)",
+      "usage": "Tráng ấm bằng nước sôi, cho 5–7 g trà, hãm với nước 85–90 °C trong 2–3 phút. Pha được 3–4 nước.",
+      "storage": "Đậy kín sau khi mở, để nơi khô ráo, tránh ánh nắng và mùi lạ.",
+      "shelfLife": "12 tháng kể từ ngày sản xuất",
+      "variants": [
+        [
+          "Hộp 100 g",
+          88000,
+          24
+        ],
+        [
+          "Hộp 250 g",
+          199000,
+          12
+        ],
+        [
+          "Túi lọc 20 gói",
+          65000,
+          30
+        ]
+      ]
+    },
+    {
+      "code": "artichoke-tea",
+      "image": "/products/artichoke-tea.webp",
+      "pack": "box",
+      "name": "Trà atiso túi lọc",
+      "category": "Trà và thảo mộc",
+      "province": "Lâm Đồng",
+      "shop": "tay-nguyen",
+      "producer": "HTX Atiso Đà Lạt Xanh",
+      "stars": 4,
+      "intro": "Bông, thân và rễ atiso trồng ở Đà Lạt được sấy lạnh rồi nghiền vừa, đóng túi lọc tiện dùng. Vị ngọt nhẹ, mát, thường dùng sau bữa ăn.",
+      "ingredients": "Bông atiso (40%), thân atiso (35%), rễ atiso (25%)",
+      "usage": "Nhúng 1 túi vào 200 ml nước sôi trong 3–5 phút. Có thể dùng nóng hoặc thêm đá.",
+      "storage": "Nơi khô ráo, thoáng mát. Đóng kín hộp sau khi dùng.",
+      "shelfLife": "18 tháng",
+      "variants": [
+        [
+          "Hộp 20 túi",
+          55000,
+          40
+        ],
+        [
+          "Hộp 50 túi",
+          125000,
+          18
+        ]
+      ]
+    },
+    {
+      "code": "tan-cuong-tea",
+      "image": "/products/tan-cuong-tea.webp",
+      "pack": "bag",
+      "name": "Trà xanh Tân Cương",
+      "category": "Trà và thảo mộc",
+      "province": "Thái Nguyên",
+      "shop": "bac-bo",
+      "producer": "HTX Chè Núi Hồng",
+      "stars": 5,
+      "intro": "Búp chè một tôm hai lá hái tay ở vùng Tân Cương, sao suốt trên chảo gang. Cánh chè xoăn nhỏ, nước xanh vàng, vị chát dịu và có hậu ngọt rõ.",
+      "ingredients": "100% búp chè xanh",
+      "usage": "Dùng 5 g trà cho ấm 150 ml, nước 80–85 °C, hãm 1–2 phút cho nước đầu.",
+      "storage": "Bảo quản trong túi kín, có thể để ngăn mát tủ lạnh để giữ hương.",
+      "shelfLife": "12 tháng",
+      "variants": [
+        [
+          "Gói 200 g",
+          150000,
+          35
+        ],
+        [
+          "Hộp quà 500 g",
+          360000,
+          10
+        ]
+      ]
+    },
+    {
+      "code": "roasted-coffee",
+      "image": "/products/roasted-coffee.webp",
+      "pack": "bag",
+      "name": "Cà phê Robusta rang mộc",
+      "category": "Cà phê",
+      "province": "Đắk Lắk",
+      "shop": "cho-que",
+      "producer": "HTX Cà phê Ea Tu",
+      "stars": 4,
+      "intro": "Hạt Robusta chín đỏ hái tay ở Buôn Ma Thuột, rang mộc không tẩm bơ hay hương liệu. Vị đậm, đắng sâu, hậu vị sô-cô-la, hợp pha phin hoặc cà phê sữa đá.",
+      "ingredients": "100% hạt cà phê Robusta",
+      "usage": "Pha phin: 20–25 g bột với 60 ml nước sôi, ủ 30 giây rồi rót phần còn lại.",
+      "storage": "Đóng kín van một chiều, để nơi khô mát. Dùng ngon nhất trong 30 ngày sau khi mở.",
+      "shelfLife": "12 tháng",
+      "variants": [
+        [
+          "Gói 250 g",
+          120000,
+          50
+        ],
+        [
+          "Gói 500 g",
+          225000,
+          30
+        ],
+        [
+          "Gói 1 kg",
+          420000,
+          12
+        ]
+      ]
+    },
+    {
+      "code": "arabica-cau-dat",
+      "image": "/products/arabica-cau-dat.webp",
+      "pack": "bag",
+      "name": "Cà phê Arabica Cầu Đất",
+      "category": "Cà phê",
+      "province": "Lâm Đồng",
+      "shop": "tay-nguyen",
+      "producer": "Nông trại Cầu Đất Mây",
+      "stars": 5,
+      "intro": "Arabica trồng ở độ cao 1.500 m, sơ chế ướt và rang vừa. Vị chua thanh kiểu trái cây, hương hoa và caramel, hợp pha pour-over hoặc espresso.",
+      "ingredients": "100% hạt cà phê Arabica",
+      "usage": "Pour-over: 15 g bột xay vừa với 250 ml nước 92 °C. Espresso: 18 g cho 36 g chiết xuất.",
+      "storage": "Để nơi khô mát, tránh tủ lạnh. Đóng kín sau mỗi lần dùng.",
+      "shelfLife": "12 tháng",
+      "variants": [
+        [
+          "Gói 250 g",
+          185000,
+          26
+        ],
+        [
+          "Gói 500 g",
+          350000,
+          14
+        ]
+      ]
+    },
+    {
+      "code": "phin-gift",
+      "image": "/products/phin-gift.webp",
+      "pack": "box",
+      "name": "Hộp quà cà phê phin",
+      "category": "Cà phê",
+      "province": "Gia Lai",
+      "shop": "tay-nguyen",
+      "producer": "Cơ sở Cà phê Phố Núi",
+      "stars": 3,
+      "intro": "Hộp quà gồm hai gói cà phê pha phin và một phin nhôm, đóng hộp giấy kraft in hoa văn Tây Nguyên.",
+      "ingredients": "Cà phê Robusta và Arabica phối trộn (70/30), phin nhôm",
+      "usage": "Pha phin như thường lệ. Hộp quà kèm thiệp viết tay theo yêu cầu.",
+      "storage": "Nơi khô ráo, thoáng mát.",
+      "shelfLife": "12 tháng",
+      "variants": [
+        [
+          "Hộp 2 gói 250 g",
+          260000,
+          0
+        ]
+      ]
+    },
+    {
+      "code": "fruit-jam",
+      "image": "/products/fruit-jam.jpg",
+      "pack": "jar",
+      "name": "Mứt dâu tây Đà Lạt",
+      "category": "Mứt và đồ ngọt",
+      "province": "Lâm Đồng",
+      "shop": "cho-que",
+      "producer": "Cơ sở Mứt Đà Lạt Hồng",
+      "stars": 3,
+      "intro": "Dâu tây Đà Lạt chín cây nấu cùng đường mía theo cách thủ công, giữ nguyên miếng dâu. Vị chua ngọt, dùng phết bánh mì, ăn kèm sữa chua hoặc pha trà dâu.",
+      "ingredients": "Dâu tây (65%), đường mía, nước cốt chanh",
+      "usage": "Dùng trực tiếp hoặc pha 2 thìa với nước ấm.",
+      "storage": "Sau khi mở nắp bảo quản ngăn mát, dùng trong 30 ngày.",
+      "shelfLife": "9 tháng",
+      "variants": [
+        [
+          "Hũ 200 g",
+          97000,
+          20
+        ],
+        [
+          "Hũ 400 g",
+          175000,
+          9
+        ]
+      ]
+    },
+    {
+      "code": "coconut-candy",
+      "image": "/products/coconut-candy.webp",
+      "pack": "box",
+      "name": "Kẹo dừa sáp",
+      "category": "Mứt và đồ ngọt",
+      "province": "Bến Tre",
+      "shop": "cho-que",
+      "producer": "Cơ sở Kẹo dừa Mỏ Cày",
+      "stars": 4,
+      "intro": "Kẹo nấu từ cơm dừa sáp và mạch nha, dẻo mềm, béo ngậy. Mỗi viên gói giấy gạo, đóng hộp tiện làm quà.",
+      "ingredients": "Cơm dừa sáp, nước cốt dừa, mạch nha, đường",
+      "usage": "Ăn trực tiếp, có thể ăn luôn lớp giấy gạo.",
+      "storage": "Nơi khô ráo, tránh nhiệt độ cao để kẹo không chảy.",
+      "shelfLife": "6 tháng",
+      "variants": [
+        [
+          "Hộp 400 g",
+          75000,
+          45
+        ],
+        [
+          "Hộp 800 g",
+          140000,
+          20
+        ]
+      ]
+    },
+    {
+      "code": "cu-do",
+      "image": "/products/cu-do.webp",
+      "pack": "box",
+      "name": "Kẹo cu đơ",
+      "category": "Mứt và đồ ngọt",
+      "province": "Hà Tĩnh",
+      "shop": "bac-bo",
+      "producer": "Cơ sở Cu đơ Thượng Xá",
+      "stars": 3,
+      "intro": "Kẹp lạc rang và mật mía giữa hai lớp bánh đa nướng. Giòn, thơm gừng, là món quà quen thuộc của Hà Tĩnh.",
+      "ingredients": "Lạc rang, mật mía, gừng tươi, bánh đa vừng",
+      "usage": "Ăn kèm trà xanh.",
+      "storage": "Đóng kín túi để giữ độ giòn.",
+      "shelfLife": "3 tháng",
+      "variants": [
+        [
+          "Gói 10 bánh",
+          60000,
+          32
+        ],
+        [
+          "Hộp 20 bánh",
+          115000,
+          15
+        ]
+      ]
+    },
+    {
+      "code": "green-bean-cake",
+      "image": "/products/green-bean-cake.webp",
+      "pack": "box",
+      "name": "Bánh đậu xanh",
+      "category": "Mứt và đồ ngọt",
+      "province": "Hải Dương",
+      "shop": "bac-bo",
+      "producer": "Cơ sở Bánh đậu xanh Rồng Ngọc",
+      "stars": 4,
+      "intro": "Đậu xanh đãi vỏ, sên cùng mỡ và đường rồi ép khuôn. Bánh mịn, tan trong miệng, ngọt vừa phải.",
+      "ingredients": "Đậu xanh (60%), đường kính, dầu thực vật, hương bưởi",
+      "usage": "Dùng cùng trà nóng.",
+      "storage": "Nơi khô ráo, thoáng mát.",
+      "shelfLife": "6 tháng",
+      "variants": [
+        [
+          "Hộp 220 g",
+          55000,
+          60
+        ],
+        [
+          "Hộp 450 g",
+          105000,
+          25
+        ]
+      ]
+    },
+    {
+      "code": "st25-rice",
+      "image": "/products/st25-rice.webp",
+      "pack": "bag",
+      "name": "Gạo ST25 lúa tôm",
+      "category": "Gạo và nông sản",
+      "province": "Sóc Trăng",
+      "shop": "cho-que",
+      "producer": "HTX Lúa Tôm Mỹ Xuyên",
+      "stars": 5,
+      "intro": "Lúa trồng xen vụ nuôi tôm trên đất phèn mặn, không dùng thuốc diệt cỏ. Hạt dài, cơm dẻo, thơm mùi lá dứa và giữ mềm khi nguội.",
+      "ingredients": "100% gạo trắng giống ST25",
+      "usage": "Vo nhẹ một lần, tỉ lệ nước 1 : 1,1. Nấu xong ủ thêm 10 phút.",
+      "storage": "Để nơi khô mát, dùng trong 2 tháng sau khi mở túi.",
+      "shelfLife": "12 tháng",
+      "variants": [
+        [
+          "Túi 2 kg",
+          95000,
+          70
+        ],
+        [
+          "Túi 5 kg",
+          225000,
+          40
+        ]
+      ]
+    },
+    {
+      "code": "black-sticky-rice",
+      "image": "/products/black-sticky-rice.webp",
+      "pack": "bag",
+      "name": "Gạo nếp cẩm",
+      "category": "Gạo và nông sản",
+      "province": "Điện Biên",
+      "shop": "bac-bo",
+      "producer": "HTX Nông sản Mường Thanh",
+      "stars": 3,
+      "intro": "Nếp cẩm nương hạt tím đen, giữ nguyên cám. Dùng nấu xôi, làm sữa chua nếp cẩm hoặc nấu chè.",
+      "ingredients": "100% gạo nếp cẩm",
+      "usage": "Ngâm 6–8 giờ trước khi đồ xôi hoặc nấu.",
+      "storage": "Nơi khô ráo, tránh côn trùng.",
+      "shelfLife": "12 tháng",
+      "variants": [
+        [
+          "Túi 1 kg",
+          70000,
+          38
+        ],
+        [
+          "Túi 2 kg",
+          135000,
+          20
+        ]
+      ]
+    },
+    {
+      "code": "lotus-seeds",
+      "image": "/products/lotus-seeds.webp",
+      "pack": "bag",
+      "name": "Hạt sen sấy khô",
+      "category": "Gạo và nông sản",
+      "province": "Đồng Tháp",
+      "shop": "cho-que",
+      "producer": "HTX Sen Hồng Tháp Mười",
+      "stars": 4,
+      "intro": "Hạt sen già tách tim, sấy ở nhiệt độ thấp nên giữ màu ngà và độ bùi. Dùng nấu chè, hầm canh hoặc nấu cháo.",
+      "ingredients": "100% hạt sen đã tách tim",
+      "usage": "Ngâm nước 1–2 giờ rồi nấu khoảng 30 phút đến khi mềm.",
+      "storage": "Để nơi khô mát hoặc ngăn mát tủ lạnh.",
+      "shelfLife": "12 tháng",
+      "variants": [
+        [
+          "Gói 250 g",
+          110000,
+          30
+        ],
+        [
+          "Gói 500 g",
+          210000,
+          16
+        ]
+      ]
+    },
+    {
+      "code": "longan-honey",
+      "image": "/products/longan-honey.webp",
+      "pack": "bottle",
+      "name": "Mật ong hoa nhãn",
+      "category": "Mật ong và yến",
+      "province": "Hưng Yên",
+      "shop": "bac-bo",
+      "producer": "Trại ong Phố Hiến",
+      "stars": 4,
+      "intro": "Mật ong khai thác vào mùa nhãn ra hoa, lọc lạnh và không pha đường. Màu hổ phách, thơm mùi nhãn chín, vị ngọt sâu.",
+      "ingredients": "100% mật ong hoa nhãn",
+      "usage": "Pha với nước ấm dưới 60 °C, dùng với chanh, gừng hoặc chấm bánh.",
+      "storage": "Đậy kín, để nhiệt độ phòng. Mật ong kết tinh tự nhiên khi trời lạnh.",
+      "shelfLife": "24 tháng",
+      "variants": [
+        [
+          "Chai 500 ml",
+          185000,
+          28
+        ],
+        [
+          "Chai 1 lít",
+          340000,
+          14
+        ]
+      ]
+    },
+    {
+      "code": "bird-nest",
+      "image": "/products/bird-nest.webp",
+      "pack": "jar",
+      "name": "Yến sào chưng đường phèn",
+      "category": "Mật ong và yến",
+      "province": "Khánh Hòa",
+      "shop": "mien-trung",
+      "producer": "Cơ sở Yến Hòn Nội",
+      "stars": 5,
+      "intro": "Tổ yến đảo làm sạch thủ công, chưng cách thủy cùng đường phèn và lá dứa. Đóng hũ thủy tinh, dùng ngay.",
+      "ingredients": "Nước, tổ yến (12%), đường phèn, lá dứa",
+      "usage": "Lắc nhẹ, dùng lạnh ngon hơn. Mỗi ngày 1 hũ.",
+      "storage": "Nơi khô mát. Sau khi mở nắp dùng hết trong ngày.",
+      "shelfLife": "18 tháng",
+      "variants": [
+        [
+          "Hộp 6 hũ",
+          290000,
+          22
+        ],
+        [
+          "Hộp 12 hũ",
+          560000,
+          10
+        ]
+      ]
+    },
+    {
+      "code": "coffee-honey",
+      "image": "/products/coffee-honey.webp",
+      "pack": "bottle",
+      "name": "Mật ong hoa cà phê",
+      "category": "Mật ong và yến",
+      "province": "Đắk Lắk",
+      "shop": "tay-nguyen",
+      "producer": "Trại ong Buôn Ma Thuột",
+      "stars": 3,
+      "intro": "Mật ong từ mùa hoa cà phê tháng Hai, màu vàng nhạt, hương thơm nhẹ và ít gắt. Hợp pha trà hoặc dùng với sữa chua.",
+      "ingredients": "100% mật ong hoa cà phê",
+      "usage": "Dùng trực tiếp hoặc pha với nước ấm.",
+      "storage": "Đậy kín, để nhiệt độ phòng.",
+      "shelfLife": "24 tháng",
+      "variants": [
+        [
+          "Chai 500 ml",
+          165000,
+          33
+        ]
+      ]
+    },
+    {
+      "code": "fish-sauce",
+      "image": "/products/fish-sauce.webp",
+      "pack": "bottle",
+      "name": "Nước mắm cá cơm 40 độ đạm",
+      "category": "Nước mắm và gia vị",
+      "province": "Kiên Giang",
+      "shop": "cho-que",
+      "producer": "Nhà thùng Dương Đông",
+      "stars": 5,
+      "intro": "Cá cơm than ủ muối trong thùng gỗ bời lời 12 tháng, rút nhỉ lần đầu. Màu cánh gián, mặn mòi và hậu ngọt của đạm cá.",
+      "ingredients": "Cá cơm than (75%), muối biển (25%)",
+      "usage": "Dùng chấm trực tiếp hoặc pha nước chấm, nêm món kho.",
+      "storage": "Để nơi thoáng mát. Có thể xuất hiện tinh thể muối, không ảnh hưởng chất lượng.",
+      "shelfLife": "36 tháng",
+      "variants": [
+        [
+          "Chai 500 ml",
+          95000,
+          55
+        ],
+        [
+          "Thùng 6 chai",
+          540000,
+          12
+        ]
+      ]
+    },
+    {
+      "code": "chili-salt",
+      "image": "/products/chili-salt.webp",
+      "pack": "jar",
+      "name": "Muối ớt tôm Tây Ninh",
+      "category": "Nước mắm và gia vị",
+      "province": "Tây Ninh",
+      "shop": "cho-que",
+      "producer": "Cơ sở Muối tôm Gò Dầu",
+      "stars": 3,
+      "intro": "Muối hột rang cùng tôm khô, ớt và tỏi phi. Vị mặn cay, thơm tôm, ăn kèm trái cây hoặc bánh tráng.",
+      "ingredients": "Muối, tôm khô, ớt, tỏi, đường",
+      "usage": "Chấm trái cây chua, trộn bánh tráng.",
+      "storage": "Đậy kín nắp, nơi khô ráo.",
+      "shelfLife": "12 tháng",
+      "variants": [
+        [
+          "Hũ 200 g",
+          35000,
+          90
+        ],
+        [
+          "Combo 3 hũ",
+          95000,
+          30
+        ]
+      ]
+    },
+    {
+      "code": "phu-quoc-pepper",
+      "image": "/products/phu-quoc-pepper.webp",
+      "pack": "jar",
+      "name": "Tiêu đen Phú Quốc",
+      "category": "Nước mắm và gia vị",
+      "province": "Kiên Giang",
+      "shop": "cho-que",
+      "producer": "Vườn tiêu Gành Dầu",
+      "stars": 4,
+      "intro": "Tiêu trồng trên đất đỏ ven biển, phơi nắng tự nhiên. Hạt chắc, cay nồng và thơm, dùng xay tươi cho món nướng, kho.",
+      "ingredients": "100% hạt tiêu đen",
+      "usage": "Xay ngay trước khi dùng để giữ mùi thơm.",
+      "storage": "Đậy kín, tránh ẩm.",
+      "shelfLife": "24 tháng",
+      "variants": [
+        [
+          "Hũ 100 g",
+          65000,
+          48
+        ],
+        [
+          "Túi 500 g",
+          260000,
+          15
+        ]
+      ]
+    },
+    {
+      "code": "tra-my-cinnamon",
+      "image": "/products/tra-my-cinnamon.webp",
+      "pack": "bag",
+      "name": "Quế Trà My",
+      "category": "Nước mắm và gia vị",
+      "province": "Quảng Nam",
+      "shop": "mien-trung",
+      "producer": "HTX Quế Trà My",
+      "stars": 4,
+      "intro": "Vỏ quế cây trên 15 năm tuổi, lớp tinh dầu dày, cay ngọt và thơm ấm. Dùng nấu phở, kho, pha trà hoặc làm bánh.",
+      "ingredients": "100% vỏ quế",
+      "usage": "Dùng 1–2 thanh cho nồi nước dùng 3 lít; dạng bột rắc vào bánh, cà phê.",
+      "storage": "Nơi khô ráo, kín gió.",
+      "shelfLife": "24 tháng",
+      "variants": [
+        [
+          "Bó 200 g",
+          70000,
+          40
+        ],
+        [
+          "Bột quế 100 g",
+          55000,
+          35
+        ]
+      ]
+    },
+    {
+      "code": "cashew",
+      "image": "/products/cashew.webp",
+      "pack": "jar",
+      "name": "Hạt điều rang muối",
+      "category": "Hạt và trái cây sấy",
+      "province": "Bình Phước",
+      "shop": "tay-nguyen",
+      "producer": "Cơ sở Điều Đồng Xoài",
+      "stars": 4,
+      "intro": "Hạt điều loại W240 rang củi còn vỏ lụa, tẩm muối nhẹ. Giòn, béo, dùng làm quà Tết hoặc ăn vặt.",
+      "ingredients": "Hạt điều (98%), muối",
+      "usage": "Dùng trực tiếp.",
+      "storage": "Đậy kín sau khi mở để giữ giòn.",
+      "shelfLife": "9 tháng",
+      "variants": [
+        [
+          "Hũ 500 g",
+          195000,
+          36
+        ],
+        [
+          "Túi 1 kg",
+          370000,
+          18
+        ]
+      ]
+    },
+    {
+      "code": "dried-mango",
+      "image": "/products/dried-mango.webp",
+      "pack": "bag",
+      "name": "Xoài sấy dẻo",
+      "category": "Hạt và trái cây sấy",
+      "province": "Đồng Tháp",
+      "shop": "cho-que",
+      "producer": "HTX Xoài Mỹ Xương",
+      "stars": 3,
+      "intro": "Xoài cát Hòa Lộc chín vừa, sấy lạnh ít đường. Miếng xoài dày, dẻo, giữ vị chua ngọt tự nhiên.",
+      "ingredients": "Xoài cát Hòa Lộc (95%), đường",
+      "usage": "Dùng trực tiếp hoặc ăn kèm sữa chua.",
+      "storage": "Ngăn mát tủ lạnh sau khi mở túi.",
+      "shelfLife": "9 tháng",
+      "variants": [
+        [
+          "Gói 200 g",
+          65000,
+          50
+        ],
+        [
+          "Gói 500 g",
+          150000,
+          20
+        ]
+      ]
+    },
+    {
+      "code": "dried-longan",
+      "image": "/products/dried-longan.webp",
+      "pack": "bag",
+      "name": "Long nhãn sấy",
+      "category": "Hạt và trái cây sấy",
+      "province": "Hưng Yên",
+      "shop": "bac-bo",
+      "producer": "Cơ sở Long nhãn Phố Hiến",
+      "stars": 4,
+      "intro": "Cùi nhãn lồng tách hạt, sấy than hoa đến khi dẻo, màu nâu cánh gián. Dùng nấu chè sen long nhãn hoặc pha trà.",
+      "ingredients": "100% cùi nhãn lồng",
+      "usage": "Ăn trực tiếp, hãm trà hoặc nấu chè.",
+      "storage": "Để ngăn mát tủ lạnh, dùng trong 3 tháng sau khi mở.",
+      "shelfLife": "12 tháng",
+      "variants": [
+        [
+          "Gói 250 g",
+          120000,
+          26
+        ],
+        [
+          "Gói 500 g",
+          230000,
+          12
+        ]
+      ]
+    },
+    {
+      "code": "macadamia",
+      "image": "/products/macadamia.webp",
+      "pack": "bag",
+      "name": "Hạt mắc ca nứt vỏ",
+      "category": "Hạt và trái cây sấy",
+      "province": "Lâm Đồng",
+      "shop": "tay-nguyen",
+      "producer": "Nông trại Mắc ca Bảo Lộc",
+      "stars": 3,
+      "intro": "Mắc ca sấy nứt vỏ sẵn, kèm dụng cụ tách. Nhân béo, thơm sữa, giàu chất béo tốt.",
+      "ingredients": "100% hạt mắc ca",
+      "usage": "Dùng dụng cụ kèm theo để tách vỏ.",
+      "storage": "Đóng kín, nơi khô mát.",
+      "shelfLife": "12 tháng",
+      "variants": [
+        [
+          "Túi 500 g",
+          165000,
+          3
+        ],
+        [
+          "Túi 1 kg",
+          310000,
+          0
+        ]
+      ]
+    }
+  ],
+  "buyers": [
+    {
+      "email": "buyer@localtrade.example",
+      "name": "Khách mua demo",
+      "phone": "0900000000",
+      "address": {
+        "detail": "25 Lê Lợi",
+        "wardName": "Phường Bến Nghé",
+        "districtName": "Quận 1",
+        "provinceName": "TP. Hồ Chí Minh"
+      }
+    },
+    {
+      "email": "khach.hanoi@localtrade.example",
+      "name": "Nguyễn Minh Anh",
+      "phone": "0912000111",
+      "address": {
+        "detail": "18 ngõ 61 Trần Duy Hưng",
+        "wardName": "Phường Trung Hòa",
+        "districtName": "Quận Cầu Giấy",
+        "provinceName": "Hà Nội"
+      }
+    },
+    {
+      "email": "khach.danang@localtrade.example",
+      "name": "Trần Thu Hà",
+      "phone": "0935000222",
+      "address": {
+        "detail": "102 Nguyễn Văn Linh",
+        "wardName": "Phường Nam Dương",
+        "districtName": "Quận Hải Châu",
+        "provinceName": "Đà Nẵng"
+      }
+    }
+  ],
+  "orders": [
+    {
+      "key": "o01",
+      "buyer": 0,
+      "daysAgo": 9,
+      "status": "DELIVERED",
+      "method": "COD",
+      "items": [
+        [
+          "lotus-tea",
+          0,
+          2
+        ],
+        [
+          "fish-sauce",
+          0,
+          1
+        ]
+      ],
+      "reviews": [
+        [
+          "lotus-tea",
+          5,
+          "Trà thơm mùi sen rất rõ, pha được 3 nước vẫn còn hương. Hộp đẹp, mua làm quà rất hợp."
+        ],
+        [
+          "fish-sauce",
+          4,
+          "Nước mắm đậm, mặn vừa, chấm thịt luộc ngon. Giao hàng hơi lâu một chút."
+        ]
+      ],
+      "note": "Giao giờ hành chính"
+    },
+    {
+      "key": "o02",
+      "buyer": 1,
+      "daysAgo": 8,
+      "status": "DELIVERED",
+      "method": "BANK_TRANSFER",
+      "items": [
+        [
+          "arabica-cau-dat",
+          0,
+          1
+        ],
+        [
+          "cashew",
+          0,
+          2
+        ]
+      ],
+      "reviews": [
+        [
+          "arabica-cau-dat",
+          5,
+          "Arabica chua thanh, mùi trái cây rõ, pha pour-over rất ngon."
+        ],
+        [
+          "cashew",
+          4,
+          "Hạt điều to, giòn, vị muối vừa phải."
+        ]
+      ]
+    },
+    {
+      "key": "o03",
+      "buyer": 2,
+      "daysAgo": 7,
+      "status": "DELIVERED",
+      "method": "BANK_TRANSFER",
+      "items": [
+        [
+          "tan-cuong-tea",
+          1,
+          1
+        ],
+        [
+          "longan-honey",
+          0,
+          1
+        ]
+      ],
+      "reviews": [
+        [
+          "tan-cuong-tea",
+          5,
+          "Chè Tân Cương chuẩn vị, nước xanh, hậu ngọt. Hộp quà sang."
+        ],
+        [
+          "longan-honey",
+          4,
+          "Mật ong thơm mùi nhãn, đặc, không bị loãng."
+        ]
+      ]
+    },
+    {
+      "key": "o04",
+      "buyer": 0,
+      "daysAgo": 6,
+      "status": "DELIVERED",
+      "method": "COD",
+      "items": [
+        [
+          "bird-nest",
+          0,
+          2
+        ]
+      ],
+      "reviews": [
+        [
+          "bird-nest",
+          5,
+          "Yến nhiều sợi, ngọt nhẹ, cả nhà đều thích."
+        ]
+      ]
+    },
+    {
+      "key": "o05",
+      "buyer": 1,
+      "daysAgo": 5,
+      "status": "CANCELLED",
+      "method": "BANK_TRANSFER",
+      "items": [
+        [
+          "coconut-candy",
+          0,
+          3
+        ]
+      ],
+      "note": "Đặt nhầm số lượng"
+    },
+    {
+      "key": "o06",
+      "buyer": 2,
+      "daysAgo": 4,
+      "status": "DELIVERED",
+      "method": "COD",
+      "items": [
+        [
+          "st25-rice",
+          1,
+          1
+        ],
+        [
+          "dried-mango",
+          0,
+          2
+        ]
+      ],
+      "reviews": [
+        [
+          "st25-rice",
+          5,
+          "Cơm dẻo, thơm, để nguội vẫn mềm. Sẽ mua lại."
+        ],
+        [
+          "dried-mango",
+          3,
+          "Xoài dẻo ngon nhưng hơi ngọt so với mình."
+        ]
+      ]
+    },
+    {
+      "key": "o07",
+      "buyer": 0,
+      "daysAgo": 3,
+      "status": "PENDING_DELIVERY",
+      "method": "BANK_TRANSFER",
+      "items": [
+        [
+          "roasted-coffee",
+          1,
+          1
+        ],
+        [
+          "chili-salt",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "key": "o08",
+      "buyer": 1,
+      "daysAgo": 3,
+      "status": "PENDING_DELIVERY",
+      "method": "COD",
+      "items": [
+        [
+          "green-bean-cake",
+          0,
+          4
+        ],
+        [
+          "cu-do",
+          0,
+          2
+        ]
+      ],
+      "note": "Gọi trước khi giao"
+    },
+    {
+      "key": "o09",
+      "buyer": 2,
+      "daysAgo": 2,
+      "status": "PENDING_PICKUP",
+      "method": "BANK_TRANSFER",
+      "items": [
+        [
+          "artichoke-tea",
+          1,
+          1
+        ],
+        [
+          "macadamia",
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": "o10",
+      "buyer": 0,
+      "daysAgo": 2,
+      "status": "PENDING_PICKUP",
+      "method": "COD",
+      "items": [
+        [
+          "tra-my-cinnamon",
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": "o11",
+      "buyer": 1,
+      "daysAgo": 1,
+      "status": "PENDING_PAYMENT",
+      "method": "BANK_TRANSFER",
+      "items": [
+        [
+          "fruit-jam",
+          1,
+          2
+        ],
+        [
+          "lotus-seeds",
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "key": "o12",
+      "buyer": 2,
+      "daysAgo": 0,
+      "status": "PENDING_PAYMENT",
+      "method": "BANK_TRANSFER",
+      "items": [
+        [
+          "dried-longan",
+          1,
+          1
+        ],
+        [
+          "black-sticky-rice",
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "key": "o13",
+      "buyer": 0,
+      "daysAgo": 1,
+      "status": "DELIVERED",
+      "method": "BANK_TRANSFER",
+      "items": [
+        [
+          "phu-quoc-pepper",
+          1,
+          1
+        ]
+      ],
+      "reviews": [
+        [
+          "phu-quoc-pepper",
+          4,
+          "Tiêu cay thơm, hạt chắc. Túi 500 g dùng được lâu."
+        ]
+      ]
+    },
+    {
+      "key": "o14",
+      "buyer": 2,
+      "daysAgo": 0,
+      "status": "PENDING_PICKUP",
+      "method": "COD",
+      "items": [
+        [
+          "coffee-honey",
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

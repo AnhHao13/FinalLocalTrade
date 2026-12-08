@@ -4,10 +4,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { ZodSerializerInterceptor } from 'nestjs-zod';
 
 import { AllExceptionsFilter } from 'src/shared/http';
-import {
-  MetricsInterceptor,
-  ResponseInterceptor,
-} from 'src/shared/http';
+import { MetricsInterceptor, ResponseInterceptor } from 'src/shared/http';
 import { CustomZodValidationPipe } from 'src/shared/http';
 import { SharedModule } from 'src/shared/shared.module';
 
@@ -33,7 +30,6 @@ import { PosModule } from './routes/pos/pos.module';
 import { NotificationModule } from './routes/notification/notification.module';
 import { AiModule } from './routes/ai/ai.module';
 import { ReviewModule } from './routes/review/review.module';
-// ─── New Feature Modules ────────────────────────────────────────────────────
 import { BannerModule } from './routes/banner/banner.module';
 import { CouponModule } from './routes/coupon/coupon.module';
 import { FeatureFlagModule } from './routes/feature-flag/feature-flag.module';
@@ -41,6 +37,7 @@ import { HRModule } from './routes/hr/hr.module';
 import { QRModule } from './routes/qr/qr.module';
 import { BlogModule } from './routes/blog/blog.module';
 import { ConversationModule } from './routes/conversation/conversation.module';
+import { LocalTradeModule } from './routes/localtrade/localtrade.module';
 
 @Module({
   imports: [
@@ -64,7 +61,6 @@ import { ConversationModule } from './routes/conversation/conversation.module';
     NotificationModule,
     AiModule,
     ReviewModule,
-    // ─── New Feature Modules ─────────────────────────────────────────────────
     BannerModule,
     CouponModule,
     FeatureFlagModule,
@@ -72,6 +68,7 @@ import { ConversationModule } from './routes/conversation/conversation.module';
     QRModule,
     BlogModule,
     ConversationModule,
+    LocalTradeModule,
   ],
   controllers: [AppController, HealthController, MetricsController],
   providers: [

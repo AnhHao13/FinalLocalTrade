@@ -29,7 +29,6 @@ function getModuleName(path: string): string {
 
 async function main() {
   logger.log(`Environment: ${envConfig.NODE_ENV}`);
-  logger.log(`Database: ${envConfig.DATABASE_URL}`);
 
   // Bootstrap app (suppress noisy startup logs, keep script logs working)
   const app = await NestFactory.create(AppModule, {
@@ -136,6 +135,44 @@ async function main() {
     logger.log(`Assigned ${allPermissions.length} permissions to Admin role`);
   } else {
     logger.warn('Admin role not found — skipping permission assignment');
+  }
+
+  const common = [
+    /^\/api\/profile(?:\/|$)/,
+    /^\/api\/cart(?:\/|$)/,
+    /^\/api\/orders(?:\/|$)/,
+    /^\/api\/reviews(?:\/|$)/,
+    /^\/api\/conversations(?:\/|$)/,
+    /^\/api\/shop(?:\/me|\/register)$/,
+    /^\/api\/localtrade\/session$/,
+    /^\/api\/localtrade\/orders\//,
+  ];
+  const seller = [
+    ...common,
+    /^\/api\/localtrade\/seller\//,
+    /^\/api\/localtrade\/evidence\//,
+    /^\/api\/localtrade\/statistics$/,
+  ];
+  const allowed = await prisma.permission.findMany({
+    where: { deletedAt: null },
+    select: { id: true, path: true },
+  });
+  for (const [name, patterns] of [
+    [RoleName.Client, common],
+    [RoleName.Seller, seller],
+  ] as const) {
+    await prisma.role.update({
+      where: { name },
+      data: {
+        permissions: {
+          connect: allowed
+            .filter(({ path }) =>
+              patterns.some((pattern) => pattern.test(path)),
+            )
+            .map(({ id }) => ({ id })),
+        },
+      },
+    });
   }
 
   await app.close();

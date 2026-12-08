@@ -1,5 +1,5 @@
 import { envConfig, PrismaService, HashingService } from 'src/shared/platform';
-import { RoleName } from 'src/shared/foundation';
+import { RoleName, UserStatus } from 'src/shared/foundation';
 import { Logger } from '@nestjs/common';
 
 const logger = new Logger('SeedScript');
@@ -7,13 +7,6 @@ const prismaService = new PrismaService();
 const hashingService = new HashingService();
 
 async function main() {
-  const roleCount = await prismaService.role.count();
-  if (roleCount > 0) {
-    throw new Error(
-      'Roles already exist. Aborting seeding to prevent duplicates.',
-    );
-  }
-
   const roles = await prismaService.role.createMany({
     data: [
       { name: RoleName.Admin, description: 'Administrator with full access' },
@@ -26,6 +19,7 @@ async function main() {
         description: 'Seller with privileges to manage products',
       },
     ],
+    skipDuplicates: true,
   });
 
   const adminRole = await prismaService.role.findFirstOrThrow({
@@ -33,13 +27,16 @@ async function main() {
   });
 
   const hashedPassword = await hashingService.hash(envConfig.ADMIN_PASSWORD);
-  const adminUser = await prismaService.user.create({
-    data: {
+  const adminUser = await prismaService.user.upsert({
+    where: { email: envConfig.ADMIN_EMAIL },
+    update: {},
+    create: {
       email: envConfig.ADMIN_EMAIL,
       password: hashedPassword,
       name: envConfig.ADMIN_NAME,
       phoneNumber: envConfig.ADMIN_PHONE_NUMBER,
       roleId: adminRole.id,
+      status: UserStatus.ACTIVE,
     },
   });
 
