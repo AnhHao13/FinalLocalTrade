@@ -1,0 +1,85 @@
+# Production stack for a shared VPS. nginx on the host terminates HTTPS and proxies to the
+# ports below, which listen on 127.0.0.1 only. Images are built by GitHub Actions (see
+# .github/workflows/localtrade-ci.yml), so the server only pulls and runs them.
+#
+# Needs, next to this file: `.env` (POSTGRES_PASSWORD, IMAGE_PREFIX) and
+# `backend.production.env` (secrets for the API). Neither is committed.
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: '3' }
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=30", "-c", "work_mem=2MB"]
+    environment:
+      POSTGRES_DB: localtrade
+      POSTGRES_USER: localtrade
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U localtrade -d localtrade"]
+      timeout: 5s
+      interval: 5s
+      retries: 20
+    mem_limit: 192m
+    logging: *logging
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "48mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      timeout: 5s
+      interval: 5s
+      retries: 20
+    mem_limit: 64m
+    logging: *logging
+    restart: unless-stopped
+
+  backend:
+    image: ${IMAGE_PREFIX:?set IMAGE_PREFIX}/localtrade-backend:${IMAGE_TAG:-latest}
+    env_file: ./backend.production.env
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      NODE_OPTIONS: --max-old-space-size=256
+      DATABASE_URL: postgresql://localtrade:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/localtrade?schema=public
+      REDIS_URL: redis://redis:6379
+      SESSION_COOKIE_SECURE: 'true'
+    ports:
+      # Only for nginx's SePay webhook route; everything else goes through the frontend.
+      - "127.0.0.1:3311:3000"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    mem_limit: 400m
+    logging: *logging
+    restart: unless-stopped
+
+  frontend:
+    image: ${IMAGE_PREFIX:?set IMAGE_PREFIX}/localtrade-frontend:${IMAGE_TAG:-latest}
+    environment:
+      BACKEND_URL: http://backend:3000
+      NODE_OPTIONS: --max-old-space-size=192
+    ports:
+      - "127.0.0.1:3310:3000"
+    depends_on:
+      backend: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('node:http').get('http://127.0.0.1:3000/',r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    mem_limit: 320m
+    logging: *logging
+    restart: unless-stopped
+
+volumes:
+  postgres:
+  redis:

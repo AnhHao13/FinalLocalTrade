@@ -1,0 +1,62 @@
+name: LocalTrade Deploy
+
+# Runs after a green CI run for a push to main. The VPS keeps a git clone of this repo
+# (for compose.production.yml) and pulls the images CI just published; it never builds.
+on:
+  workflow_run:
+    workflows: [LocalTrade CI]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: localtrade-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    # Each run is recorded under the repo's Deployments page (environment "production").
+    environment:
+      name: production
+      url: ${{ vars.DEMO_URL }}
+    steps:
+      - name: Deploy revision
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/var/www/localtrade' }}
+          DEMO_URL: ${{ vars.DEMO_URL }}
+          REVISION: ${{ github.event.workflow_run.head_sha }}
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_HOST:?}" "${DEPLOY_USER:?}" "${DEPLOY_SSH_KEY:?}" "${DEPLOY_KNOWN_HOSTS:?}" "${DEMO_URL:?}"
+          umask 077
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/localtrade"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          remote() { ssh -o IdentitiesOnly=yes -i "$HOME/.ssh/localtrade" -p "$DEPLOY_PORT" "$DEPLOY_USER@$DEPLOY_HOST" "$@"; }
+
+          # The registry token goes over stdin, never on a command line.
+          printf '%s' "$REGISTRY_TOKEN" | remote "docker login ghcr.io -u '$REGISTRY_USER' --password-stdin"
+          remote "set -e
+            cd '$DEPLOY_PATH'
+            git fetch --quiet origin
+            git checkout --quiet --force '$REVISION'
+            export IMAGE_TAG='$REVISION'
+            docker compose -f compose.production.yml pull --quiet
+            docker compose -f compose.production.yml up -d --wait --wait-timeout 240
+            docker image prune -f >/dev/null"
+          remote "docker logout ghcr.io >/dev/null"
+
+          curl --fail --silent --show-error --retry 8 --retry-all-errors "$DEMO_URL/api/health/ready"
+          curl --fail --silent --show-error --retry 8 --retry-all-errors --output /dev/null "$DEMO_URL/"
