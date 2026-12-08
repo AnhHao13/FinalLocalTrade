@@ -41,6 +41,7 @@ COPY --from=builder --chown=node:node /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder --chown=node:node /app/seeds ./seeds
 # Seeds import application code from src/ and run through tsx.
 COPY --from=builder --chown=node:node /app/src ./src
+COPY --from=builder --chown=node:node /app/emails ./emails
 COPY --from=builder --chown=node:node /app/tsconfig.json ./tsconfig.json
 COPY --from=builder --chown=node:node /app/generated ./generated
 COPY --from=builder --chown=node:node /app/dist ./dist

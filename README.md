@@ -63,7 +63,7 @@ Sau lần deploy đầu tiên, tạo vai trò, quyền và dữ liệu minh họ
 ```bash
 docker compose -f compose.production.yml exec -T backend node_modules/.bin/tsx seeds/import.ts
 docker compose -f compose.production.yml exec -T backend node_modules/.bin/tsx seeds/create-permissions.ts
-docker compose -f compose.production.yml exec -T backend node_modules/.bin/tsx seeds/localtrade-demo.ts
+docker compose -f compose.production.yml exec -T -e LOCALTRADE_DEMO_SEED=true backend node_modules/.bin/tsx seeds/localtrade-demo.ts
 ```
 
 Chạy lại bước tạo quyền khi thêm API được phân quyền. Các khóa Gmail, GHN và SePay nhập ở trang Cài đặt của bản đang chạy.

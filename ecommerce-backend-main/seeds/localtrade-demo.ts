@@ -80,10 +80,11 @@ function describe(item: DemoProduct) {
 
 async function seed() {
   const databaseUrl = new URL(envConfig.DATABASE_URL);
-  if (
-    envConfig.NODE_ENV === 'production' ||
-    !['localhost', '127.0.0.1', '[::1]'].includes(databaseUrl.hostname)
-  ) {
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(
+    databaseUrl.hostname,
+  );
+  const allowed = process.env.LOCALTRADE_DEMO_SEED === 'true';
+  if (!allowed && (envConfig.NODE_ENV === 'production' || !local)) {
     throw new Error('Dữ liệu minh họa chỉ dùng với PostgreSQL trên máy.');
   }
   const password = process.env.LOCALTRADE_DEMO_PASSWORD;
