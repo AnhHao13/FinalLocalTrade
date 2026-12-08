@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Tem OCOP Nước mắm cá cơm 40 độ đạm">
+<rect width="800" height="800" fill="#f7f3e8"/>
+<rect x="40" y="40" width="720" height="720" rx="36" fill="#fffdf7" stroke="#d4a295" stroke-width="3"/>
+<circle cx="400" cy="300" r="170" fill="#008b4b"/>
+<circle cx="400" cy="300" r="150" fill="none" stroke="#f8c144" stroke-width="4" stroke-dasharray="4 8"/>
+<text x="400" y="290" text-anchor="middle" font-family="Quicksand, 'Segoe UI', Arial, sans-serif" font-size="86" font-weight="800" fill="#fff">OCOP</text>
+<text x="312.0" y="372" text-anchor="middle" font-size="40" fill="#f8c144">★</text><text x="356.0" y="372" text-anchor="middle" font-size="40" fill="#f8c144">★</text><text x="400.0" y="372" text-anchor="middle" font-size="40" fill="#f8c144">★</text><text x="444.0" y="372" text-anchor="middle" font-size="40" fill="#f8c144">★</text><text x="488.0" y="372" text-anchor="middle" font-size="40" fill="#f8c144">★</text>
+<text x="400" y="410" text-anchor="middle" font-family="Quicksand, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="600" fill="#e7f5ec">DỮ LIỆU MINH HỌA</text>
+<text x="400" y="560" text-anchor="middle" font-family="Quicksand, 'Segoe UI', Arial, sans-serif" font-size="38" font-weight="700" fill="#1f3b2b">Nước mắm cá cơm 40 độ</text><text x="400" y="604" text-anchor="middle" font-family="Quicksand, 'Segoe UI', Arial, sans-serif" font-size="38" font-weight="700" fill="#1f3b2b">đạm</text>
+<text x="400" y="652" text-anchor="middle" font-family="Quicksand, 'Segoe UI', Arial, sans-serif" font-size="24" fill="#4d5b52">Nhà thùng Dương Đông</text>
+<text x="400" y="688" text-anchor="middle" font-family="Quicksand, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#a8452b">Kiên Giang</text>
+</svg>

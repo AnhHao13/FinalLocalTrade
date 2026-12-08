@@ -1,0 +1,22 @@
+Ảnh minh họa sản phẩm LocalTrade
+
+Banner LocalTrade
+Ảnh minh họa tạo riêng bằng ImageGen cho LocalTrade.
+
+Ảnh sản phẩm WebP trong bộ demo
+Ảnh minh họa kiểu chụp sản phẩm tạo bằng ImageGen cho LocalTrade. Nguồn của roasted-coffee.webp được ghi riêng bên dưới.
+
+lotus-tea.jpg
+Vietnamese lotus tea — Badagnani, chỉnh màu bởi Hohum trên Wikimedia Commons, ảnh được cắt khung khi hiển thị.
+https://commons.wikimedia.org/wiki/File:Vietnameselotustea.jpg
+CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+
+roasted-coffee.webp
+Vietnamese Coffee Beans — Cafely, qua Wikimedia Commons.
+https://commons.wikimedia.org/wiki/File:Vietnamese_Coffee_Beans.webp
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+fruit-jam.jpg
+Home-canned strawberry jam — Nutrition, Food Safety & Health, qua Wikimedia Commons.
+https://commons.wikimedia.org/wiki/File:Home-canned_strawberry_jam.jpg
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
