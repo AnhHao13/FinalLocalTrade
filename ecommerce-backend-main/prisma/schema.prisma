@@ -290,6 +290,7 @@ model Product {
   productTranslations ProductTranslation[]
   orders              Order[]
   productSKUSnapshots ProductSKUSnapshot[]
+  ocop                OcopSubmission?
 
   createdById Int
   createdBy   User  @relation("ProductCreatedBy", fields: [createdById], references: [id], onDelete: Cascade, onUpdate: NoAction)
@@ -303,6 +304,42 @@ model Product {
   updatedAt DateTime  @updatedAt
 
   @@index([deletedAt])
+}
+
+enum OcopStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model OcopSubmission {
+  productId    Int        @id
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  producer     String     @db.VarChar(200)
+  province     String     @db.VarChar(120)
+  stars        Int
+  certificate  String     @db.VarChar(120)
+  description  String
+  evidence     Bytes
+  evidenceType String     @db.VarChar(40)
+  status       OcopStatus @default(PENDING)
+  publicCode   String?    @unique @db.VarChar(36)
+  reviewReason String?    @db.VarChar(1000)
+  reviewedById Int?
+  reviewedAt   DateTime?
+  updatedAt    DateTime   @updatedAt
+
+  @@index([status, province])
+}
+
+model ProductPhoto {
+  id          Int      @id @default(autoincrement())
+  data        Bytes
+  type        String   @db.VarChar(40)
+  createdById Int
+  createdAt   DateTime @default(now())
+
+  @@index([createdById])
 }
 
 model ProductTranslation {
@@ -600,6 +637,7 @@ model ReviewMedia {
 
 model PaymentTransaction {
   id                 Int      @id @default(autoincrement())
+  providerEventId    String?  @unique @db.VarChar(120)
   gateway            String   @db.VarChar(100)
   transactionDate    DateTime @default(now())
   accountNumber      String?  @db.VarChar(100)
@@ -1157,6 +1195,14 @@ model AdminCommission {
 enum CommissionStatus {
   PENDING
   COLLECTED
+}
+
+
+model AppSetting {
+  key         String   @id @db.VarChar(100)
+  value       String
+  updatedById Int?
+  updatedAt   DateTime @updatedAt
 }
 
 // ─── Feature Flags ─────────────────────────────────────────────────────────
