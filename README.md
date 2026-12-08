@@ -51,7 +51,7 @@ Website chạy tại [localtrade.store](https://localtrade.store), trên một V
 
 1. Cài Docker, clone repo vào `/var/www/localtrade`.
 2. Trong thư mục đó, tạo `.env` gồm `POSTGRES_PASSWORD` (chuỗi URL-safe) và `IMAGE_PREFIX=ghcr.io/<chủ repo viết thường>`.
-3. Tạo `backend.production.env` gồm `SESSION_SECRET`, `ACCESS_TOKEN_SECRET`, `REFRESH_TOKEN_SECRET`, `SECRET_API_KEY` (chuỗi ngẫu nhiên từ 32 ký tự), `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_PHONE_NUMBER`, `LOCALTRADE_DEMO_PASSWORD` (mật khẩu các tài khoản minh họa) và `CORS_ALLOWED_ORIGINS=https://localtrade.store`. Hai file này không đưa lên Git.
+3. Tạo `backend.production.env` gồm `SESSION_SECRET`, `ACCESS_TOKEN_SECRET`, `REFRESH_TOKEN_SECRET`, `SECRET_API_KEY` (chuỗi ngẫu nhiên từ 32 ký tự), `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_PHONE_NUMBER`, `LOCALTRADE_DEMO_PASSWORD` (mật khẩu các tài khoản minh họa) `CORS_ALLOWED_ORIGINS=https://localtrade.store` và `TRUST_PROXY_HOPS=1` (backend đứng sau nginx và web Next.js). Hai file này không đưa lên Git.
 4. Cài site nginx theo file mẫu, rồi chạy `certbot --nginx -d localtrade.store -d www.localtrade.store -d admin.localtrade.store`.
 
 ### Cấu hình GitHub
@@ -61,9 +61,9 @@ Trong environment `production`: secret `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH
 Sau lần deploy đầu tiên, tạo vai trò, quyền và dữ liệu minh họa:
 
 ```bash
-docker compose -f compose.production.yml exec -T backend pnpm import:dev
-docker compose -f compose.production.yml exec -T backend pnpm create-permissions:dev
-docker compose -f compose.production.yml exec -T backend pnpm exec tsx seeds/localtrade-demo.ts
+docker compose -f compose.production.yml exec -T backend node_modules/.bin/tsx seeds/import.ts
+docker compose -f compose.production.yml exec -T backend node_modules/.bin/tsx seeds/create-permissions.ts
+docker compose -f compose.production.yml exec -T backend node_modules/.bin/tsx seeds/localtrade-demo.ts
 ```
 
 Chạy lại bước tạo quyền khi thêm API được phân quyền. Các khóa Gmail, GHN và SePay nhập ở trang Cài đặt của bản đang chạy.
