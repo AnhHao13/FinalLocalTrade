@@ -5,6 +5,12 @@ export { HashingService } from './hashing.service';
 export { TokenService } from './token.service';
 export { EmailService } from './email.service';
 export { EncryptionService } from './encryption.service';
+export {
+  SettingsService,
+  SETTING_DEFINITIONS,
+  SETTING_KEYS,
+} from './settings.service';
+export type { SettingKey } from './settings.service';
 export { IdempotencyService } from './idempotency.service';
 export type { IdempotencyResult } from './idempotency.service';
 export { DistributedLockService } from './distributed-lock.service';

@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { envConfig } from '../config';
+import { SettingsService } from './settings.service';
 
 // ─── Goong API Response Types ────────────────────────────────────
 
@@ -70,19 +70,12 @@ export interface GoongGeocodeResponse {
 @Injectable()
 export class GoongService {
   private readonly logger = new Logger(GoongService.name);
-  private readonly apiKey: string | undefined;
   private readonly baseUrl = 'https://rsapi.goong.io';
 
-  constructor() {
-    this.apiKey = envConfig.GOONG_API_KEY;
+  constructor(private readonly settings: SettingsService) {}
 
-    if (this.apiKey) {
-      this.logger.log('Goong Maps service initialized');
-    } else {
-      this.logger.warn(
-        'Goong API key not configured — address autocomplete will be unavailable',
-      );
-    }
+  private get apiKey() {
+    return this.settings.get('GOONG_API_KEY');
   }
 
   /** Check if Goong API is configured */
@@ -101,10 +94,11 @@ export class GoongService {
     location?: string,
     limit = 10,
   ): Promise<GoongPrediction[]> {
-    if (!this.apiKey) return [];
+    const apiKey = this.apiKey;
+    if (!apiKey) return [];
 
     const params = new URLSearchParams({
-      api_key: this.apiKey,
+      api_key: apiKey,
       input,
       limit: String(limit),
     });
@@ -127,10 +121,11 @@ export class GoongService {
   async getPlaceDetail(
     placeId: string,
   ): Promise<GoongPlaceDetailResult | null> {
-    if (!this.apiKey) return null;
+    const apiKey = this.apiKey;
+    if (!apiKey) return null;
 
     const params = new URLSearchParams({
-      api_key: this.apiKey,
+      api_key: apiKey,
       place_id: placeId,
     });
 
@@ -146,10 +141,11 @@ export class GoongService {
    * @param address - Full address string to look up
    */
   async geocode(address: string): Promise<GoongGeocodeResult[]> {
-    if (!this.apiKey) return [];
+    const apiKey = this.apiKey;
+    if (!apiKey) return [];
 
     const params = new URLSearchParams({
-      api_key: this.apiKey,
+      api_key: apiKey,
       address,
     });
 
@@ -169,10 +165,11 @@ export class GoongService {
     lat: number,
     lng: number,
   ): Promise<GoongGeocodeResult[]> {
-    if (!this.apiKey) return [];
+    const apiKey = this.apiKey;
+    if (!apiKey) return [];
 
     const params = new URLSearchParams({
-      api_key: this.apiKey,
+      api_key: apiKey,
       latlng: `${lat},${lng}`,
     });
 

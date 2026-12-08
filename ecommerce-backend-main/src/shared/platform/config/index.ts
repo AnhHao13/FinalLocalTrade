@@ -128,8 +128,6 @@ const configSchema = z.object({
     z.string().min(10).max(15),
   ),
 
-  RESEND_API_KEY: optionalEnvString(),
-
   GOOGLE_CLIENT_ID: optionalEnvString(10),
   GOOGLE_CLIENT_SECRET: optionalEnvString(10),
   GOOGLE_REDIRECT_URI: optionalEnvUrl(),
@@ -146,15 +144,10 @@ const configSchema = z.object({
   TWILIO_PHONE_NUMBER: optionalEnvString(),
 
   // GiaoHangNhanh API
-  GHN_API_TOKEN: optionalEnvString(10),
-  GHN_SHOP_ID: optionalEnvString(), // Master shop ID (optional)
   GHN_API_URL: z.preprocess(
     normalizeRequiredEnvValue,
     z.string().url().default('https://online-gateway.ghn.vn/shiip/public-api'),
   ),
-
-  // Goong Maps API
-  GOONG_API_KEY: optionalEnvString(10),
 
   // AWS S3 + CloudFront (all optional — empty strings treated as unset)
   S3_REGION: z.preprocess(
@@ -211,12 +204,6 @@ const configSchema = z.object({
 
   SEPAY_MERCHANT_ID: optionalEnvString(),
   SEPAY_API_KEY: optionalEnvString(),
-  SEPAY_BANK_ACCOUNT_NO: optionalEnvString(),
-  SEPAY_BANK_CODE: z.preprocess(
-    normalizeRequiredEnvValue,
-    z.string().default('VCB'),
-  ),
-  SEPAY_ACCOUNT_NAME: optionalEnvString(),
 });
 
 const result = configSchema.safeParse(process.env);

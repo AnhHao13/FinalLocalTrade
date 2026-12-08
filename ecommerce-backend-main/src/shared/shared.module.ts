@@ -18,6 +18,7 @@ import { SmsService } from './platform/services/sms.service';
 import { S3StorageService } from './platform/services/s3-storage.service';
 import { GhnService } from './platform/services/ghn.service';
 import { GoongService } from './platform/services/goong.service';
+import { SettingsService } from './platform/services/settings.service';
 import { PermissionGuard } from './http/guards/permission.guard';
 import { QueueModule } from './platform/queues/queue.module';
 import { AppThrottlerGuard } from './http/guards/app-throttler.guard';
@@ -31,6 +32,7 @@ const sharedServices = [
   HashingService,
   TokenService,
   EncryptionService,
+  SettingsService,
   IdempotencyService,
   DistributedLockService,
   SmsService,
@@ -41,10 +43,7 @@ const sharedServices = [
   EmailService,
 ];
 
-const sharedRepositories = [
-  UserRepository,
-  RolePermissionRepository,
-];
+const sharedRepositories = [UserRepository, RolePermissionRepository];
 
 @Global()
 @Module({

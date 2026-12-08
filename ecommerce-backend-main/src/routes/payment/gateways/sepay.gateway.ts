@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { envConfig } from 'src/shared/platform';
+import { SettingsService } from 'src/shared/platform';
 
 import type {
   CreatePaymentUrlParams,
@@ -17,14 +17,16 @@ import { PaymentErrors } from '../payment.exception';
 export class SePayGateway implements IPaymentGateway {
   readonly gatewayName = 'SEPAY';
 
+  constructor(private readonly settings: SettingsService) {}
+
   private get bankAccountNo() {
-    return envConfig.SEPAY_BANK_ACCOUNT_NO ?? '';
+    return this.settings.get('SEPAY_BANK_ACCOUNT_NO') ?? '';
   }
   private get bankCode() {
-    return envConfig.SEPAY_BANK_CODE;
+    return this.settings.get('SEPAY_BANK_CODE') ?? '';
   }
   private get accountName() {
-    return envConfig.SEPAY_ACCOUNT_NAME ?? '';
+    return this.settings.get('SEPAY_ACCOUNT_NAME') ?? '';
   }
 
   private ensureConfigured() {

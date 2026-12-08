@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { envConfig } from '../config';
+import { SettingsService } from './settings.service';
 
 // ─── GHN API Response Types ──────────────────────────────────────
 
@@ -77,23 +78,13 @@ export interface GhnServiceType {
 export class GhnService {
   private readonly logger = new Logger(GhnService.name);
   private readonly apiUrl: string;
-  private readonly token: string | undefined;
-  private readonly shopId?: string;
-  private readonly isConfigured: boolean;
 
-  constructor() {
+  constructor(private readonly settings: SettingsService) {
     this.apiUrl = envConfig.GHN_API_URL;
-    this.token = envConfig.GHN_API_TOKEN;
-    this.shopId = envConfig.GHN_SHOP_ID;
-    this.isConfigured = !!this.token;
+  }
 
-    if (this.isConfigured) {
-      this.logger.log(`GHN service initialized (API: ${this.apiUrl})`);
-    } else {
-      this.logger.warn(
-        'GHN API token not configured — shipping features will be unavailable',
-      );
-    }
+  private get token() {
+    return this.settings.get('GHN_API_TOKEN');
   }
 
   // ─── Master Data ────────────────────────────────────────────────
@@ -149,7 +140,7 @@ export class GhnService {
       '/v2/shipping-order/available-services',
       'POST',
       {
-        shop_id: shopId ?? (this.shopId ? Number(this.shopId) : undefined),
+        shop_id: shopId,
         from_district: fromDistrictId,
         to_district: toDistrictId,
       },
@@ -178,7 +169,8 @@ export class GhnService {
     body?: object,
     shopId?: number,
   ): Promise<T | null> {
-    if (!this.isConfigured) {
+    const token = this.token;
+    if (!token) {
       this.logger.warn(`GHN API ${path} skipped — token not configured`);
       return null;
     }
@@ -186,15 +178,11 @@ export class GhnService {
     const url = `${this.apiUrl}${path}`;
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      Token: this.token!,
+      Token: token,
     };
 
     // Some endpoints require ShopId header
-    if (shopId) {
-      headers['ShopId'] = String(shopId);
-    } else if (this.shopId) {
-      headers['ShopId'] = this.shopId;
-    }
+    if (shopId) headers['ShopId'] = String(shopId);
 
     try {
       const response = await fetch(url, {
