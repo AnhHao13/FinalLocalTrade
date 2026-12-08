@@ -356,7 +356,19 @@ export class CatalogRepository {
       allowedSortFields: PRODUCT_ALLOWED_SORT_FIELDS,
       baseWhere: {
         deletedAt: null,
-        ...(publicOnly ? { publishedAt: { not: null } } : {}),
+        ...(publicOnly
+          ? {
+              publishedAt: { not: null },
+              AND: [
+                {
+                  OR: [
+                    { ocop: null },
+                    { ocop: { status: 'VERIFIED' as const } },
+                  ],
+                },
+              ],
+            }
+          : {}),
       },
     });
 
@@ -382,7 +394,12 @@ export class CatalogRepository {
       where: {
         id,
         deletedAt: null,
-        ...(publicOnly ? { publishedAt: { not: null } } : {}),
+        ...(publicOnly
+          ? {
+              publishedAt: { not: null },
+              OR: [{ ocop: null }, { ocop: { status: 'VERIFIED' } }],
+            }
+          : {}),
       },
       include: this.productInclude,
     });

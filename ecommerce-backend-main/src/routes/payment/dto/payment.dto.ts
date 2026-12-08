@@ -10,6 +10,7 @@ export const BankTransferWebhookRequestSchema = z
     accountNumber: z.string().max(100).optional(),
     transactionContent: z.string().max(5000).optional(),
     body: z.string().max(10000).optional(),
+    providerEventId: z.string().max(120).optional(),
   })
   .strict();
 
@@ -30,3 +31,15 @@ export class PaymentCodeParamsDto extends createZodDto(
 export type BankTransferWebhookRequestType = z.infer<
   typeof BankTransferWebhookRequestSchema
 >;
+
+export class SePayWebhookDto extends createZodDto(
+  z.object({
+    id: z.number().int().positive(),
+    transferType: z.enum(['in', 'out']),
+    transferAmount: z.number().int().positive(),
+    accountNumber: z.string().min(1).max(100),
+    referenceCode: z.string().max(255).optional(),
+    content: z.string().max(5000),
+    code: z.string().max(100).nullish(),
+  }),
+) {}

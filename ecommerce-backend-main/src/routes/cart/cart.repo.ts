@@ -64,6 +64,10 @@ export class CartRepository {
         deletedAt: null,
         product: {
           deletedAt: null,
+          OR: [
+            { ocop: null },
+            { ocop: { status: 'VERIFIED' }, publishedAt: { not: null } },
+          ],
         },
       },
       include: {
@@ -125,4 +129,3 @@ export class CartRepository {
     });
   }
 }
-

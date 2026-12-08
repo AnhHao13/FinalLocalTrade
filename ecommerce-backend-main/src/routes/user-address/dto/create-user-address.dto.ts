@@ -23,9 +23,9 @@ export const CreateUserAddressRequestSchema = z
     isDefault: z.boolean().default(false),
 
     // GHN-compatible address fields
-    provinceId: z.number().int().positive(),
+    provinceId: z.number().int().nonnegative(),
     provinceName: zodSanitize.string(200),
-    districtId: z.number().int().positive(),
+    districtId: z.number().int().nonnegative(),
     districtName: zodSanitize.string(200),
     wardCode: z.string().min(1).max(20),
     wardName: zodSanitize.string(200),

@@ -47,17 +47,23 @@ export class PaymentRepository {
   }
 
   async createTransactionRecord(data: BankTransferWebhookRequestType) {
-    return this.prismaService.paymentTransaction.create({
-      data: {
-        gateway: data.gateway,
-        amountIn: Math.round(data.amount),
-        referenceNumber: data.referenceNumber,
-        accountNumber: data.accountNumber,
-        transactionContent: data.transactionContent,
-        body: data.body,
-        code: data.paymentCode,
-      },
-    });
+    const record = {
+      gateway: data.gateway,
+      amountIn: Math.round(data.amount),
+      referenceNumber: data.referenceNumber,
+      accountNumber: data.accountNumber,
+      transactionContent: data.transactionContent,
+      body: data.body,
+      code: data.paymentCode,
+    };
+    if (data.providerEventId) {
+      return this.prismaService.paymentTransaction.upsert({
+        where: { providerEventId: data.providerEventId },
+        create: { ...record, providerEventId: data.providerEventId },
+        update: {},
+      });
+    }
+    return this.prismaService.paymentTransaction.create({ data: record });
   }
 
   async markPaymentSuccessWithOrders(
@@ -65,23 +71,38 @@ export class PaymentRepository {
     newReferenceNumber: string | null,
   ) {
     return this.prismaService.$transaction(async (tx) => {
-      const updatedPayment = await tx.payment.update({
-        where: { id: paymentId },
+      const changed = await tx.payment.updateMany({
+        where: {
+          id: paymentId,
+          status: PaymentStatus.PENDING,
+          OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+        },
         data: {
           status: PaymentStatus.SUCCESS,
           paidAt: new Date(),
           referenceNumber: newReferenceNumber ?? undefined,
           failureReason: null,
         },
+      });
+      if (!changed.count) return null;
+      const updatedPayment = await tx.payment.findUniqueOrThrow({
+        where: { id: paymentId },
         include: this.paymentOrdersInclude,
       });
 
       for (const order of updatedPayment.orders) {
+        for (const item of order.items) {
+          if (item.skuId) {
+            await tx.sKU.updateMany({
+              where: { id: item.skuId, reservedStock: { gte: item.quantity } },
+              data: { reservedStock: { decrement: item.quantity } },
+            });
+          }
+        }
         await tx.order.update({
           where: { id: order.id },
           data: {
             status: resolveOrderStatusAfterPaymentSuccess(order.status),
-            confirmedAt: new Date(),
           },
         });
       }

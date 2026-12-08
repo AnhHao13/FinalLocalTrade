@@ -79,6 +79,7 @@ export class PaymentService {
       payment.id,
       data.referenceNumber ?? payment.referenceNumber,
     );
+    if (!updated) return { matched: true, paymentCode, ignored: true };
 
     this.emitPaymentSuccessNotifications(updated);
     await this.invalidatePaymentCache(

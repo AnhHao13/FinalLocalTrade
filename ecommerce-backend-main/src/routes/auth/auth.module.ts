@@ -10,6 +10,7 @@ import {
 } from './strategies/oauth-config.guard';
 import { TwoFactorAuthService } from './2fa.service';
 import { RoleModule } from '../role/role.module';
+import { envConfig } from 'src/shared/platform';
 
 @Module({
   imports: [RoleModule],
@@ -19,8 +20,16 @@ import { RoleModule } from '../role/role.module';
     TwoFactorAuthService,
     GoogleOAuthConfigGuard,
     FacebookOAuthConfigGuard,
-    GoogleStrategy,
-    FacebookStrategy,
+    ...(envConfig.GOOGLE_CLIENT_ID &&
+    envConfig.GOOGLE_CLIENT_SECRET &&
+    envConfig.GOOGLE_REDIRECT_URI
+      ? [GoogleStrategy]
+      : []),
+    ...(envConfig.FACEBOOK_APP_ID &&
+    envConfig.FACEBOOK_APP_SECRET &&
+    envConfig.FACEBOOK_REDIRECT_URI
+      ? [FacebookStrategy]
+      : []),
   ],
   controllers: [AuthController],
 })

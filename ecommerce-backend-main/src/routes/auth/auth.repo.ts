@@ -305,7 +305,7 @@ export class AuthRepository {
 
       await tx.device.update({
         where: { id: foundToken.deviceId },
-        data: { ip: data.ip, userAgent: data.userAgent, isActive: true },
+        data: { ip: data.ip, isActive: true },
       });
 
       await tx.refreshToken.delete({ where: { token: data.refreshToken } });

@@ -88,6 +88,16 @@ export class OrderRepository {
       where: {
         id: { in: cartItemIds },
         userId,
+        sku: {
+          deletedAt: null,
+          product: {
+            deletedAt: null,
+            OR: [
+              { ocop: null },
+              { ocop: { status: 'VERIFIED' }, publishedAt: { not: null } },
+            ],
+          },
+        },
       },
       include: {
         sku: {

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { Prisma } from 'generated/prisma/client';
 
 import {
@@ -22,6 +22,7 @@ import { ORDER_DEFAULTS, ORDER_MESSAGES } from './order.constant';
 import { Filter, PaginationWithSortType } from 'src/shared/http';
 import {
   CacheService,
+  EmailService,
   IdempotencyService,
   PrismaService,
 } from 'src/shared/platform';
@@ -43,12 +44,15 @@ import type { PreparedOrderLine, SellerOrderGroup } from './order.model';
 
 @Injectable()
 export class OrderService {
+  private readonly logger = new Logger(OrderService.name);
+
   constructor(
     private readonly orderRepository: OrderRepository,
     private readonly cartRepository: CartRepository,
     private readonly prismaService: PrismaService,
     private readonly idempotencyService: IdempotencyService,
     private readonly cacheService: CacheService,
+    private readonly email?: EmailService,
   ) {}
 
   async getOrders({
@@ -129,6 +133,20 @@ export class OrderService {
         ORDER_DEFAULTS.ORDER_IDEMPOTENCY_TTL_SECONDS,
       );
 
+      if (this.email) {
+        void this.prismaService.user
+          .findUnique({ where: { id: userId }, select: { email: true } })
+          .then((user) =>
+            this.email?.sendNotice(
+              user?.email ?? null,
+              'LocalTrade đã nhận đơn hàng',
+              'Đơn hàng đã được tạo. Bạn có thể xem thông tin và trạng thái tại mục Đơn hàng của tôi.',
+            ),
+          )
+          .catch((error: unknown) =>
+            this.logger.warn(`Không gửi được email đơn hàng: ${String(error)}`),
+          );
+      }
       return result;
     } catch (error) {
       await this.idempotencyService.release(idempotencyKey);

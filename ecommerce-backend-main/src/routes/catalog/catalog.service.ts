@@ -1,7 +1,10 @@
 import { Injectable } from '@nestjs/common';
 
 import { CACHE_KEYS } from 'src/shared/foundation';
-import { buildUniqueSlug, isUniqueConstraintPrismaError } from 'src/shared/foundation';
+import {
+  buildUniqueSlug,
+  isUniqueConstraintPrismaError,
+} from 'src/shared/foundation';
 import { Filter, PaginationWithSortType } from 'src/shared/http';
 import { CacheService, PrismaService } from 'src/shared/platform';
 
@@ -71,7 +74,11 @@ export class CatalogService {
     updatedById: number,
   ) {
     await this.assertBrandExists(id);
-    const brand = await this.catalogRepository.updateBrand(id, data, updatedById);
+    const brand = await this.catalogRepository.updateBrand(
+      id,
+      data,
+      updatedById,
+    );
     await this.invalidateCatalogCache();
     return brand;
   }
@@ -199,6 +206,11 @@ export class CatalogService {
    * Cached to optimize read performance.
    */
   async getProductById(id: number, publicOnly = false) {
+    if (publicOnly) {
+      const published = await this.catalogRepository.findProductById(id, true);
+      if (!published) throw CatalogErrors.ProductNotFound();
+      return published;
+    }
     const cacheKey = CACHE_KEYS.product.byId(id);
     const product = await this.cacheService.getOrSet(
       cacheKey,
@@ -220,7 +232,9 @@ export class CatalogService {
     await this.assertBrandExists(data.brandId);
     await this.assertCategoriesExist(data.categoryIds);
 
-    const payload = this.prepareProductPayload(data) as CreateProductRequestType;
+    const payload = this.prepareProductPayload(
+      data,
+    ) as CreateProductRequestType;
 
     try {
       const product = await this.catalogRepository.createProduct(
@@ -280,7 +294,10 @@ export class CatalogService {
    */
   async publishProduct(id: number, updatedById: number) {
     await this.getProductById(id);
-    const product = await this.catalogRepository.publishProduct(id, updatedById);
+    const product = await this.catalogRepository.publishProduct(
+      id,
+      updatedById,
+    );
     await this.invalidateCatalogCache();
     return product;
   }
@@ -290,7 +307,10 @@ export class CatalogService {
    */
   async unpublishProduct(id: number, updatedById: number) {
     await this.getProductById(id);
-    const product = await this.catalogRepository.unpublishProduct(id, updatedById);
+    const product = await this.catalogRepository.unpublishProduct(
+      id,
+      updatedById,
+    );
     await this.invalidateCatalogCache();
     return product;
   }

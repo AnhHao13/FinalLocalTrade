@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 
 import { CACHE_KEYS, CACHE_TTL, RoleName } from 'src/shared/foundation';
-import { CacheService, GhnService } from 'src/shared/platform';
+import { CacheService } from 'src/shared/platform';
 
 import { ShopRepository } from './shop.repo';
 import { ShopErrors } from './shop.exception';
@@ -13,7 +13,6 @@ export class ShopService {
 
   constructor(
     private readonly shopRepo: ShopRepository,
-    private readonly ghnService: GhnService,
     private readonly cacheService: CacheService,
   ) {}
 
@@ -33,14 +32,6 @@ export class ShopService {
 
   // ─── Commands ──────────────────────────────────────────────────────
 
-  /**
-   * Register a new shop (seller registration).
-   * Flow:
-   *   1. Validate user doesn't already have a shop
-   *   2. Upgrade user role to Seller if currently Client
-   *   3. Create GHN shop (pickup point)
-   *   4. Save shop in DB with GHN shop ID
-   */
   async registerShop({
     data,
     userId,
@@ -55,36 +46,13 @@ export class ShopService {
     // Upgrade role to Seller if needed
     await this.upgradeToSeller(userId);
 
-    // Create shop on GHN
-    const ghnShopId = await this.ghnService.createShop({
-      district_id: data.districtId,
-      ward_code: data.wardCode,
-      name: data.name,
-      phone: data.phoneNumber,
-      address: `${data.detail}, ${data.wardName}, ${data.districtName}, ${data.provinceName}`,
-    });
-
-    if (ghnShopId === null) {
-      this.logger.warn(
-        `GHN shop creation failed for userId=${userId}, proceeding without GHN ID`,
-      );
-    }
-
-    // Create shop in DB
-    const shop = await this.shopRepo.create(userId, data, ghnShopId);
-
+    const shop = await this.shopRepo.create(userId, data, null);
     void this.invalidateShopCache(userId, shop.id);
-    this.logger.log(
-      `Shop registered: shopId=${shop.id} userId=${userId} ghnShopId=${ghnShopId}`,
-    );
+    this.logger.log(`Shop registered: shopId=${shop.id} userId=${userId}`);
 
     return shop;
   }
 
-  /**
-   * Update shop info.
-   * If address fields change (provinceId, districtId, or wardCode), creates a new GHN shop.
-   */
   async updateShop({
     data,
     userId,
@@ -95,52 +63,7 @@ export class ShopService {
     const shop = await this.shopRepo.findByUserId(userId);
     if (!shop) throw ShopErrors.NotFound();
 
-    // Check if address changed — need new GHN shop
-    const addressChanged =
-      (data.provinceId !== undefined && data.provinceId !== shop.provinceId) ||
-      (data.districtId !== undefined && data.districtId !== shop.districtId) ||
-      (data.wardCode !== undefined && data.wardCode !== shop.wardCode);
-
-    let ghnShopId = shop.ghnShopId;
-
-    if (addressChanged) {
-      // Build full address data: merge existing with updates
-      const mergedDistrictId = data.districtId ?? shop.districtId;
-      const mergedWardCode = data.wardCode ?? shop.wardCode;
-      const mergedName = data.name ?? shop.name;
-      const mergedPhone = data.phoneNumber ?? shop.phoneNumber;
-      const mergedDetail = data.detail ?? shop.detail;
-      const mergedWardName = data.wardName ?? shop.wardName;
-      const mergedDistrictName = data.districtName ?? shop.districtName;
-      const mergedProvinceName = data.provinceName ?? shop.provinceName;
-
-      const newGhnShopId = await this.ghnService.createShop({
-        district_id: mergedDistrictId,
-        ward_code: mergedWardCode,
-        name: mergedName,
-        phone: mergedPhone,
-        address: `${mergedDetail}, ${mergedWardName}, ${mergedDistrictName}, ${mergedProvinceName}`,
-      });
-
-      if (newGhnShopId !== null) {
-        ghnShopId = newGhnShopId;
-        this.logger.log(
-          `New GHN shop created for updated address: shopId=${shop.id} ghnShopId=${newGhnShopId}`,
-        );
-      } else {
-        this.logger.warn(
-          `GHN shop creation failed during address update for shopId=${shop.id}`,
-        );
-      }
-    }
-
-    // Build update data with optional GHN shop ID
-    const updateData: UpdateShopRequestType & { ghnShopId?: number | null } =
-      addressChanged && ghnShopId !== shop.ghnShopId
-        ? { ...data, ghnShopId }
-        : data;
-
-    const updated = await this.shopRepo.update(shop.id, updateData);
+    const updated = await this.shopRepo.update(shop.id, data);
 
     void this.invalidateShopCache(userId, shop.id);
     this.logger.log(`Shop updated: shopId=${shop.id} userId=${userId}`);
