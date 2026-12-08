@@ -12,13 +12,16 @@ const emit = () => listeners.forEach((listener) => listener(items));
 
 export function dismissToast(id: number) {
   if (!items.some((item) => item.id === id && !item.leaving)) return;
-  items = items.map((item) => item.id === id ? { ...item, leaving: true } : item);
+  items = items.map((item) =>
+    item.id === id ? { ...item, leaving: true } : item,
+  );
   emit();
-  // Let the slide-out animation finish before removing the card.
-  setTimeout(() => { items = items.filter((item) => item.id !== id); emit(); }, 220);
+  setTimeout(() => {
+    items = items.filter((item) => item.id !== id);
+    emit();
+  }, 220);
 }
 
-/** Shows a short message in the top-right corner. Errors stay a little longer. */
 export function toast(text: string, tone: Tone = 'success') {
   if (!text) return;
   const id = nextId++;
@@ -33,13 +36,31 @@ export function Toaster() {
   const [shown, setShown] = useState<Item[]>([]);
   useEffect(() => {
     listeners.add(setShown);
-    return () => { listeners.delete(setShown); };
+    return () => {
+      listeners.delete(setShown);
+    };
   }, []);
-  return <div className="toaster" aria-live="polite">
-    {shown.map((item) => <div key={item.id} className={`toast ${item.tone}${item.leaving ? ' leaving' : ''}`} role={item.tone === 'error' ? 'alert' : 'status'}>
-      <span className="toast-icon" aria-hidden>{ICONS[item.tone]}</span>
-      <p>{item.text}</p>
-      <button type="button" onClick={() => dismissToast(item.id)} aria-label="Đóng thông báo">×</button>
-    </div>)}
-  </div>;
+  return (
+    <div className="toaster" aria-live="polite">
+      {shown.map((item) => (
+        <div
+          key={item.id}
+          className={`toast ${item.tone}${item.leaving ? ' leaving' : ''}`}
+          role={item.tone === 'error' ? 'alert' : 'status'}
+        >
+          <span className="toast-icon" aria-hidden>
+            {ICONS[item.tone]}
+          </span>
+          <p>{item.text}</p>
+          <button
+            type="button"
+            onClick={() => dismissToast(item.id)}
+            aria-label="Đóng thông báo"
+          >
+            ×
+          </button>
+        </div>
+      ))}
+    </div>
+  );
 }
