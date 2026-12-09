@@ -1055,8 +1055,67 @@ textarea {
 .payment-info .payment-note code {
   font-size: 1.05rem;
 }
-.payment-panel > .button {
+.payment-wait {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
   width: 100%;
+  justify-content: center;
+  border-radius: var(--card);
+  background: var(--market-mint);
+  color: var(--market-deep);
+  font-weight: 600;
+}
+.payment-spinner {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 3px solid #b9dcc8;
+  border-top-color: var(--market-green);
+  border-radius: 50%;
+  animation: payment-spin 0.9s linear infinite;
+}
+@keyframes payment-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.payment-success {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px 8px 8px;
+}
+.payment-success h2 {
+  margin: 0;
+}
+.payment-success p {
+  margin: 0;
+  max-width: 420px;
+  color: var(--quiet);
+}
+.payment-success .button {
+  width: 100%;
+  margin-top: 8px;
+}
+.payment-success-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--market-green);
+  color: #fff;
+  font-size: 2.6rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 10px var(--market-mint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .payment-spinner {
+    animation: none;
+  }
 }
 @media (max-width: 560px) {
   .payment-info {

@@ -843,10 +843,31 @@ export function Orders({
   const orders = useResource<Order[] | { items: Order[] }>('orders', version);
   const [orderPage, setOrderPage] = useState(1);
   const ordersPage = pageOf(list(orders.data), orderPage, 5);
-  const detail = useResource<{ instructions: Instructions | null }>(
-    selected ? `localtrade/orders/${selected}/payment` : null,
-    version,
-  );
+  const [tick, setTick] = useState(0);
+  const detail = useResource<{
+    payment?: { status: string };
+    instructions: Instructions | null;
+  }>(selected ? `localtrade/orders/${selected}/payment` : null, version + tick);
+  const [info, setInfo] = useState<Instructions>();
+  const fresh = detail.data?.instructions;
+  if (fresh && fresh !== info) setInfo(fresh);
+  const paid = Boolean(info) && detail.data?.payment?.status === 'SUCCESS';
+  const paidMessage = t('Thanh toán thành công.', 'Payment received.');
+  useEffect(() => {
+    if (!paid) return;
+    toast(paidMessage);
+  }, [paid, paidMessage]);
+  const waiting = Boolean(selected && info && !paid);
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = window.setInterval(() => setTick((n) => n + 1), 4000);
+    return () => window.clearInterval(timer);
+  }, [waiting]);
+  const closePayment = () => {
+    select(undefined);
+    setInfo(undefined);
+    revise(version + 1);
+  };
   const action = useAction();
   return (
     <>
@@ -889,6 +910,7 @@ export function Orders({
                 <button
                   className="button"
                   onClick={() => {
+                    setInfo(undefined);
                     select(order.id);
                     revise(version + 1);
                   }}
@@ -940,12 +962,12 @@ export function Orders({
           {detail.error}
         </p>
       )}
-      {selected && detail.data?.instructions && (
+      {selected && info && (
         <PaymentPanel
           lang={lang}
-          info={detail.data.instructions}
-          onCheck={() => revise(version + 1)}
-          onClose={() => select(undefined)}
+          info={info}
+          paid={paid}
+          onClose={closePayment}
         />
       )}
       {review && (
@@ -1112,12 +1134,12 @@ export function Chat({
 function PaymentPanel({
   lang,
   info,
-  onCheck,
+  paid,
   onClose,
 }: {
   lang: Language;
   info: Instructions;
-  onCheck: () => void;
+  paid: boolean;
   onClose: () => void;
 }) {
   const t = (vi: string, en: string) => translate(lang, vi, en);
@@ -1159,61 +1181,87 @@ function PaymentPanel({
         >
           ×
         </button>
-        <header>
-          <h2 id="payment-title">
-            {t('Quét mã để thanh toán', 'Scan to pay')}
-          </h2>
-          <p>
-            {t(
-              'Mở ứng dụng ngân hàng, quét mã VietQR bên dưới. Đơn hàng tự xác nhận sau khi SePay nhận được tiền.',
-              'Open your banking app and scan the VietQR code. The order is confirmed once SePay receives the transfer.',
-            )}
-          </p>
-        </header>
-        <img className="payment-qr" src={info.qrCodeUrl} alt="VietQR" />
-        <dl className="payment-info">
-          {rows
-            .filter((row) => row.value)
-            .map((row) => (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
+        {paid ? (
+          <div className="payment-success" role="status">
+            <span className="payment-success-icon" aria-hidden="true">
+              ✓
+            </span>
+            <h2 id="payment-title">
+              {t('Thanh toán thành công', 'Payment successful')}
+            </h2>
+            <p>
+              {t(
+                `Đã nhận ${money(info.amount)} cho nội dung ${info.transferContent}. Đơn hàng đã được xác nhận và chuyển cho người bán chuẩn bị giao.`,
+                `Received ${money(info.amount)} for ${info.transferContent}. The order is confirmed and sent to the seller.`,
+              )}
+            </p>
+            <button className="button" onClick={onClose}>
+              {t('Xem đơn hàng', 'View orders')}
+            </button>
+          </div>
+        ) : (
+          <>
+            <header>
+              <h2 id="payment-title">
+                {t('Quét mã để thanh toán', 'Scan to pay')}
+              </h2>
+              <p>
+                {t(
+                  'Mở ứng dụng ngân hàng, quét mã VietQR bên dưới. Đơn hàng tự xác nhận sau khi SePay nhận được tiền.',
+                  'Open your banking app and scan the VietQR code. The order is confirmed once SePay receives the transfer.',
+                )}
+              </p>
+            </header>
+            <img className="payment-qr" src={info.qrCodeUrl} alt="VietQR" />
+            <dl className="payment-info">
+              {rows
+                .filter((row) => row.value)
+                .map((row) => (
+                  <div key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>
+                      {row.value}
+                      {row.copy && (
+                        <button
+                          type="button"
+                          className="flat"
+                          onClick={() => copy(row.value)}
+                        >
+                          {t('Sao chép', 'Copy')}
+                        </button>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              <div className="payment-note">
+                <dt>{t('Nội dung chuyển khoản', 'Transfer note')}</dt>
                 <dd>
-                  {row.value}
-                  {row.copy && (
-                    <button
-                      type="button"
-                      className="flat"
-                      onClick={() => copy(row.value)}
-                    >
-                      {t('Sao chép', 'Copy')}
-                    </button>
-                  )}
+                  <code>{info.transferContent}</code>
+                  <button
+                    type="button"
+                    className="flat"
+                    onClick={() => copy(info.transferContent)}
+                  >
+                    {t('Sao chép', 'Copy')}
+                  </button>
                 </dd>
               </div>
-            ))}
-          <div className="payment-note">
-            <dt>{t('Nội dung chuyển khoản', 'Transfer note')}</dt>
-            <dd>
-              <code>{info.transferContent}</code>
-              <button
-                type="button"
-                className="flat"
-                onClick={() => copy(info.transferContent)}
-              >
-                {t('Sao chép', 'Copy')}
-              </button>
-            </dd>
-          </div>
-        </dl>
-        <p className="payment-hint">
-          {t(
-            'Giữ đúng nội dung chuyển khoản để hệ thống nhận diện đơn hàng.',
-            'Keep the transfer note unchanged so the order can be matched.',
-          )}
-        </p>
-        <button className="button" onClick={onCheck}>
-          {t('Tôi đã chuyển khoản, kiểm tra', 'I have paid, check now')}
-        </button>
+            </dl>
+            <p className="payment-hint">
+              {t(
+                'Giữ đúng nội dung chuyển khoản để hệ thống nhận diện đơn hàng.',
+                'Keep the transfer note unchanged so the order can be matched.',
+              )}
+            </p>
+            <p className="payment-wait" role="status">
+              <span className="payment-spinner" aria-hidden="true" />
+              {t(
+                'Đang chờ xác nhận thanh toán, trang sẽ tự cập nhật…',
+                'Waiting for the payment, this page updates by itself…',
+              )}
+            </p>
+          </>
+        )}
       </section>
     </div>
   );
