@@ -11,5 +11,5 @@ export const PAYMENT_SUCCESS = {
 export type PaymentSuccessKey = keyof typeof PAYMENT_SUCCESS;
 
 export const PAYMENT_PATTERNS = {
-  PAYMENT_CODE: /\bPAY-[A-Z0-9]{8,32}\b/,
+  PAYMENT_CODE: /PAY-?([A-Z0-9]{8,32})\b/i,
 } as const;

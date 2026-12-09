@@ -5,6 +5,7 @@ import {
   Get,
   Headers,
   HttpCode,
+  Logger,
   Param,
   Post,
   UnauthorizedException,
@@ -29,6 +30,8 @@ import { PaymentService } from './payment.service';
 
 @Controller('payments')
 export class PaymentController {
+  private readonly logger = new Logger(PaymentController.name);
+
   constructor(
     private readonly paymentService: PaymentService,
     private readonly settings: SettingsService,
@@ -68,11 +71,13 @@ export class PaymentController {
       throw new UnauthorizedException();
     }
     const account = this.settings.get('SEPAY_BANK_ACCOUNT_NO');
-    if (
-      body.transferType === 'in' &&
-      account &&
-      body.accountNumber === account
-    ) {
+    const toAccount =
+      !!account && [body.accountNumber, body.subAccount].includes(account);
+    if (body.transferType !== 'in' || !toAccount) {
+      this.logger.warn(
+        `Ignoring SePay webhook ${body.id}: ${body.transferType} transfer not to the configured account`,
+      );
+    } else {
       await this.paymentService.handleBankTransferWebhook({
         amount: body.transferAmount,
         gateway: 'SEPAY',

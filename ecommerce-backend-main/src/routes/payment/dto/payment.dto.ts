@@ -38,6 +38,7 @@ export class SePayWebhookDto extends createZodDto(
     transferType: z.enum(['in', 'out']),
     transferAmount: z.number().int().positive(),
     accountNumber: z.string().min(1).max(100),
+    subAccount: z.string().max(100).nullish(),
     referenceCode: z.string().max(255).optional(),
     content: z.string().max(5000),
     code: z.string().max(100).nullish(),
